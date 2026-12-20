@@ -205,6 +205,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 .m-p{margin:6px 6px 8px;font-size:13.5px;color:var(--muted)}
 .m-row{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
 .m-err{margin:8px 6px 2px;color:var(--danger);font-size:13px}
+.m-in{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:16px/1.3 var(--f-ui);padding:9px 10px}
 
 .snack{position:absolute;left:50%;bottom:16px;z-index:40;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;padding:8px 8px 8px 16px;border-radius:12px;background:var(--ink);color:var(--bg);box-shadow:var(--shadow);font-size:14px}
 .snack span{padding-block:4px}
@@ -364,8 +365,8 @@ function sortStores(ids) { const set = new Set(ids); return state.stores.map(s =
 
 /* ---------- saving: this browser + (when available) the viewer's private Claude storage ---------- */
 let remote = null, syncMode = 'local', syncErr = '', pending = false, wTimer = 0, retries = 0, wChain = Promise.resolve();
-function commit() { state.savedAt = Date.now(); saveLocal(); pushRemote(); render(); }
-function persist() { state.savedAt = Date.now(); saveLocal(); pushRemote(); }
+function commit() { state.savedAt = Date.now(); saveLocal(); pushRemote(); pushHome(); render(); }
+function persist() { state.savedAt = Date.now(); saveLocal(); pushRemote(); pushHome(); }
 function pushRemote() {
   if (!remote) return;
   pending = true;
@@ -413,6 +414,96 @@ document.addEventListener('visibilitychange', async () => {
   if (!remote || pending || drag || ui.line || ui.opts || ui.renaming) return;
   try { const snap = await remote.get(); if (snap.exists) adoptRemote(snap.data()); } catch (e) {}
 });
+
+/* ---------- home sync: the home computer (web/serve.py) keeps the master copy ----------
+   The page served by web/serve.py syncs with it automatically. The Android app syncs with it once
+   you enter the computer's address (menu → Sync with home computer). Each device keeps working on
+   its own copy when the computer can't be reached, and catches up when it can. The newest change wins. */
+const LSHOME = 'aisle.home.v1';
+const onHome = !!window.AISLE_HOME;                         // this page came from the home computer
+const canHome = onHome || !!window.AisleNative;             // the Android app can reach the home computer
+let homeAddr = onHome ? '' : (canHome && localStorage.getItem(LSHOME)) || '';
+let homeDirty = false, homeBusy = false, homeOk = 0, homeErr = '', homeT = 0;
+const homeOn = () => onHome || !!homeAddr;
+let netSeq = 0; const netWait = {};
+window.__aisleNet = (id, status, text) => { const f = netWait[id]; delete netWait[id]; if (f) f({status, text}); };
+function http(method, path, body, base) {
+  const url = (onHome ? '' : (base || homeAddr)) + path;
+  if (!onHome && window.AisleNative) {
+    return new Promise(res => { const id = ++netSeq; netWait[id] = res; window.AisleNative.request(id, method, url, body || ''); });
+  }
+  return fetch(url, {method, body, headers: body ? {'Content-Type': 'application/json'} : {}, cache: 'no-store'})
+    .then(r => r.text().then(text => ({status: r.status, text})), () => ({status: 0, text: ''}));
+}
+function homeAddrFrom(v) {
+  v = String(v || '').trim().replace(/\/+$/, '');
+  if (!v) return '';
+  if (!/^https?:\/\//i.test(v)) v = 'http://' + v;
+  if (!/:\d+$/.test(v.replace(/^https?:\/\//i, ''))) v += ':8765';
+  return v;
+}
+function busyEditing() { return !!(drag || ui.line || ui.opts || ui.renaming || ui.editStore); }
+function adoptHome(d) {
+  if (!d || (+d.savedAt || 0) <= (state.savedAt || 0) || busyEditing()) return false;
+  try { state = clean(d); saveLocal(); render(); return true; } catch (e) { return false; }
+}
+function pushHome() {
+  if (!homeOn()) return;
+  homeDirty = true;
+  clearTimeout(homeT);
+  homeT = setTimeout(homeSync, 600);
+}
+async function homeSync() {
+  if (!homeOn() || homeBusy) return;
+  homeBusy = true;
+  let again = false;
+  try {
+    if (homeDirty) {
+      const sent = state.savedAt;
+      const r = await http('PUT', '/api/list', JSON.stringify(state));
+      if (r.status !== 200) throw new Error('net');
+      if (state.savedAt === sent) homeDirty = false; else again = true;
+      adoptHome(JSON.parse(r.text));
+    } else {
+      const r = await http('GET', '/api/list');
+      if (r.status !== 200) throw new Error('net');
+      const d = JSON.parse(r.text);
+      // The computer has nothing yet, or an older list: send ours (but never the untouched sample).
+      if ((!d && state.savedAt) || (d && (+d.savedAt || 0) < state.savedAt)) { homeDirty = true; again = true; }
+      else adoptHome(d);
+    }
+    homeErr = ''; homeOk = Date.now();
+  } catch (e) { homeErr = 'offline'; }
+  homeBusy = false;
+  if (again) setTimeout(homeSync, 50);
+  if (!menuEl.hidden && menuMode === 'main') renderMenu();
+}
+async function homeConnect(addr) {
+  // First connection: the computer's list replaces this phone's (with Undo). If the computer has none yet, it gets this phone's.
+  const r = await http('GET', '/api/list', '', addr);
+  if (r.status !== 200) return false;
+  let d; try { d = JSON.parse(r.text); } catch (e) { return false; }
+  homeAddr = addr; try { localStorage.setItem(LSHOME, addr); } catch (e) {}
+  homeErr = ''; homeOk = Date.now();
+  if (d && Array.isArray(d.items)) {
+    const snap = snapshot();
+    try { state = clean(d); } catch (e) { return false; }
+    homeDirty = false; saveLocal(); render();
+    note('Connected. Showing the list from your computer.', 'Undo', () => restore(snap));
+  } else {
+    if (!state.savedAt) state.savedAt = Date.now();
+    pushHome();
+    note('Connected. Your computer now has this list.');
+  }
+  return true;
+}
+function homeStop() { homeAddr = ''; homeDirty = false; try { localStorage.removeItem(LSHOME); } catch (e) {} }
+function agoText(t) {
+  const m = Math.round((Date.now() - t) / 60000);
+  return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago';
+}
+setInterval(() => { if (document.visibilityState === 'visible' && (homeDirty || !busyEditing())) homeSync(); }, 10000);
+document.addEventListener('visibilitychange', () => { if (homeOn()) homeSync(); });
 
 /* ---------- rendering ---------- */
 function render() {
@@ -1194,10 +1285,27 @@ function renderMenu() {
     const t = $('backupText'); if (t) { t.focus(); t.select(); }
     return;
   }
-  const sync = syncMode === 'account'
+  if (menuMode === 'home') {
+    menuEl.innerHTML = `<p class="m-p">Type the address your home computer shows when you start the list there (for example 192.168.1.20). This phone must be on the same Wi-Fi.</p><input id="homeIn" class="m-in" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.20" value="${esc(homeAddr.replace(/^http:\/\//, '').replace(/:8765$/, ''))}" aria-label="Home computer address"><p class="m-p">The list on your computer will replace the one on this phone. You can undo.</p><p class="m-err" id="homeErr" hidden></p><div class="m-row"><button class="btn" data-m="back">Cancel</button><button class="btn primary" data-m="do-home">Connect</button></div>`;
+    return;
+  }
+  let sync = syncMode === 'account'
     ? (syncErr ? 'Saved in this browser. Saving to your Claude account failed and will retry on your next change.' : 'Saved privately to your Claude account, so it follows you to other devices.')
     : 'Saved in this browser only.';
-  menuEl.innerHTML = `<p class="m-sync"><i class="sdot ${syncMode === 'account' && !syncErr ? 'account' : ''}"></i><span>${sync}</span></p>
+  let dotOn = syncMode === 'account' && !syncErr, homeItems = '';
+  if (homeOn()) {
+    const where = onHome ? 'your home computer' : 'your home computer (' + homeAddr.replace(/^https?:\/\//, '').replace(/:8765$/, '') + ')';
+    sync = homeErr
+      ? `Can't reach ${where} right now. Your changes are saved here and will sync when it's back.`
+      : homeOk ? `Synced with ${where}, ${agoText(homeOk)}.` : `Syncing with ${where}…`;
+    dotOn = !homeErr && !!homeOk;
+    if (!onHome) homeItems = `<button class="m-item" data-m="home">Change home computer address</button><button class="m-item" data-m="home-stop">Stop syncing</button>`;
+  } else if (canHome) {
+    sync = 'Saved on this phone only.';
+    homeItems = `<button class="m-item" data-m="home">Sync with home computer</button>`;
+  }
+  menuEl.innerHTML = `<p class="m-sync"><i class="sdot ${dotOn ? 'account' : ''}"></i><span>${sync}</span></p>
+    ${homeItems}
     <button class="m-item" data-m="tips">Show tips</button>
     <button class="m-item" data-m="copy">Copy backup</button>
     <button class="m-item" data-m="restore">Restore from backup</button>
@@ -1225,6 +1333,9 @@ menuEl.addEventListener('click', e => {
            () => { menuMode = 'copy'; renderMenu(); });
     return;
   }
+  if (m === 'home') { menuMode = 'home'; renderMenu(); const t = $('homeIn'); if (t) t.focus(); return; }
+  if (m === 'home-stop') { homeStop(); renderMenu(); note('Stopped syncing. The list stays on this phone.'); return; }
+  if (m === 'do-home') { connectHome(); return; }
   if (m === 'restore') { menuMode = 'restore'; renderMenu(); const t = $('restoreText'); if (t) t.focus(); return; }
   if (m === 'do-restore') {
     const t = $('restoreText'), err = $('restoreErr');
@@ -1247,6 +1358,18 @@ menuEl.addEventListener('click', e => {
     note(m === 'sample' ? 'Sample list loaded' : 'Cleared. Your stores are still here.', 'Undo', () => restore(snap));
   }
 });
+
+async function connectHome() {
+  const t = $('homeIn'), err = $('homeErr'), b = menuEl.querySelector('[data-m="do-home"]');
+  const addr = homeAddrFrom(t && t.value);
+  if (!addr) { err.hidden = false; err.textContent = 'Type the address first.'; return; }
+  err.hidden = true; if (b) { b.disabled = true; b.textContent = 'Connecting…'; }
+  const ok = await homeConnect(addr);
+  if (ok) { menuEl.hidden = true; menuMode = 'main'; return; }
+  if (b) { b.disabled = false; b.textContent = 'Connect'; }
+  err.hidden = false; err.textContent = "Couldn't reach that address. Check that the list is running on the computer and this phone is on the same Wi-Fi.";
+}
+menuEl.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'homeIn') { e.preventDefault(); connectHome(); } });
 
 /* ---------- closing inline editors when tapping elsewhere ---------- */
 // Runs before the tapped control's own handler, so one tap both closes an editor and does what was tapped.
@@ -1503,5 +1626,6 @@ document.addEventListener('touchmove', e => { if (drag) e.preventDefault(); }, {
 /* ---------- start ---------- */
 render();
 initRemote();
+homeSync();
 })();
 </script>
