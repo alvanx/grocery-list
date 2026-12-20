@@ -15,7 +15,7 @@ The mini PC keeps the master copy of the list. Any browser at home can open it, 
 
 ## Day to day
 
-- **Fill the list on a computer:** open the browser address it printed (on the mini PC itself: http://localhost:8765).
+- **Fill the list on a computer:** open the browser address it printed (on the mini PC itself: http://localhost:8766).
 - **At the store:** the phone works offline as usual. Check-offs sync back once you're home.
 - **If both are changed while apart**, the most recent change wins for the whole list. The mini PC keeps hourly copies in `~/.local/share/aisle/backups/` just in case.
 
@@ -23,6 +23,6 @@ The mini PC keeps the master copy of the list. Any browser at home can open it, 
 
 - Check the phone is on the same Wi-Fi as the mini PC.
 - The mini PC's address can change after a router restart. Run `python3 web/serve.py --install` again to see the current one, and update it on the phone (menu → Change home computer address). Your router's settings can usually "reserve" an address so it never changes.
-- A firewall on the mini PC may block it. On Ubuntu: `sudo ufw allow 8765/tcp`.
+- A firewall on the mini PC may block it. On Ubuntu: `sudo ufw allow 8766/tcp`.
 
 Anyone on your home Wi-Fi can open the list. To stop it running: `python3 web/serve.py --uninstall`.

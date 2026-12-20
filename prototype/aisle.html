@@ -439,7 +439,7 @@ function homeAddrFrom(v) {
   v = String(v || '').trim().replace(/\/+$/, '');
   if (!v) return '';
   if (!/^https?:\/\//i.test(v)) v = 'http://' + v;
-  if (!/:\d+$/.test(v.replace(/^https?:\/\//i, ''))) v += ':8765';
+  if (!/:\d+$/.test(v.replace(/^https?:\/\//i, ''))) v += ':8766';
   return v;
 }
 function busyEditing() { return !!(drag || ui.line || ui.opts || ui.renaming || ui.editStore); }
@@ -1286,7 +1286,7 @@ function renderMenu() {
     return;
   }
   if (menuMode === 'home') {
-    menuEl.innerHTML = `<p class="m-p">Type the address your home computer shows when you start the list there (for example 192.168.1.20). This phone must be on the same Wi-Fi.</p><input id="homeIn" class="m-in" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.20" value="${esc(homeAddr.replace(/^http:\/\//, '').replace(/:8765$/, ''))}" aria-label="Home computer address"><p class="m-p">The list on your computer will replace the one on this phone. You can undo.</p><p class="m-err" id="homeErr" hidden></p><div class="m-row"><button class="btn" data-m="back">Cancel</button><button class="btn primary" data-m="do-home">Connect</button></div>`;
+    menuEl.innerHTML = `<p class="m-p">Type the address your home computer shows when you start the list there (for example 192.168.1.20). This phone must be on the same Wi-Fi.</p><input id="homeIn" class="m-in" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="192.168.1.20" value="${esc(homeAddr.replace(/^http:\/\//, '').replace(/:8766$/, ''))}" aria-label="Home computer address"><p class="m-p">The list on your computer will replace the one on this phone. You can undo.</p><p class="m-err" id="homeErr" hidden></p><div class="m-row"><button class="btn" data-m="back">Cancel</button><button class="btn primary" data-m="do-home">Connect</button></div>`;
     return;
   }
   let sync = syncMode === 'account'
@@ -1294,7 +1294,7 @@ function renderMenu() {
     : 'Saved in this browser only.';
   let dotOn = syncMode === 'account' && !syncErr, homeItems = '';
   if (homeOn()) {
-    const where = onHome ? 'your home computer' : 'your home computer (' + homeAddr.replace(/^https?:\/\//, '').replace(/:8765$/, '') + ')';
+    const where = onHome ? 'your home computer' : 'your home computer (' + homeAddr.replace(/^https?:\/\//, '').replace(/:8766$/, '') + ')';
     sync = homeErr
       ? `Can't reach ${where} right now. Your changes are saved here and will sync when it's back.`
       : homeOk ? `Synced with ${where}, ${agoText(homeOk)}.` : `Syncing with ${where}…`;

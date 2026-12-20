@@ -24,7 +24,7 @@ import sys
 import threading
 import webbrowser
 
-PORT = 8765
+PORT = 8766
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HEAD = ROOT / "android/app/src/main/html/head.html"
 BODY = ROOT / "prototype/aisle.html"
