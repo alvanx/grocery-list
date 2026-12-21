@@ -1299,9 +1299,11 @@ function startCatDrag(sec, x, y, pid) {
   ghost.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px`;
   document.body.appendChild(ghost);
   const ph = document.createElement('div');
-  ph.className = 'ph'; ph.style.height = sec.getBoundingClientRect().height + 'px';
+  ph.className = 'ph'; ph.style.height = r.height + 'px';
   sec.after(ph); sec.classList.add('src');
   drag = {kind: 'cat', id: sec.dataset.cat, ghost, ph, pid, oy: y - r.top, x, y};
+  // Snap the floating header onto its slot so the two start in the same place.
+  ghost.style.top = ph.getBoundingClientRect().top + 'px'; drag.oy = y - ph.getBoundingClientRect().top;
   document.body.classList.add('dragging');
   buzz();
   drag.raf = requestAnimationFrame(tick);
@@ -1339,13 +1341,18 @@ function itemTarget(x, y) {
   else if (!need.contains(drag.ph)) need.append(drag.ph);
 }
 function catTarget(x, y) {
-  const el = document.elementFromPoint(x, y);
-  if (!el || el.closest('.ph')) return;
-  const sec = el.closest('#cats > .cat');
-  if (!sec || sec.classList.contains('src')) return;
-  const r = sec.getBoundingClientRect();
-  if (y < r.top + r.height / 2) { if (sec.previousElementSibling !== drag.ph) sec.before(drag.ph); }
-  else if (sec.nextElementSibling !== drag.ph) sec.after(drag.ph);
+  // Follow the dragged header itself, not whatever happens to be under the finger:
+  // the slot moves past a neighbour once the header's middle crosses that neighbour's middle,
+  // so the slot always sits right where the header will land.
+  const ph = drag.ph, g = drag.ghost.getBoundingClientRect(), mid = g.top + g.height / 2;
+  const isCat = n => n && n.classList.contains('cat') && !n.classList.contains('src');
+  const step = dir => { let n = ph[dir]; while (n && !isCat(n)) n = n[dir]; return n; };
+  for (let guard = 0; guard < 50; guard++) {
+    const up = step('previousElementSibling'), down = step('nextElementSibling');
+    if (up) { const r = up.getBoundingClientRect(); if (mid < r.top + r.height / 2) { up.before(ph); continue; } }
+    if (down) { const r = down.getBoundingClientRect(); if (mid > r.top + r.height / 2) { down.after(ph); continue; } }
+    break;
+  }
 }
 function tick() {
   if (!drag) return;
