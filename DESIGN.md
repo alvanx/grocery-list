@@ -94,8 +94,8 @@ Prices, quantity fields (type "x2" in the name), sharing between people, multipl
 
 ## Saving
 
-- **Prototype:** saved in the browser, and privately to your Claude account when opened on claude.ai (follows you between phone and computer). Menu → *Copy backup* gives you a text copy.
-- **Android app:** saved on the phone. Optionally syncs with the home computer (mini PC) over home Wi-Fi: menu → *Sync with home computer*. Works offline at the store and catches up at home; the newest change wins. Keeps *Copy backup / Restore* so you can move phones.
+- **Prototype:** saved in the browser, and privately to your Claude account when opened on claude.ai (follows you between phone and computer). Menu → *Create backup* copies the list as text to paste somewhere safe.
+- **Android app:** saved on the phone. Optionally syncs with the home computer (mini PC) over home Wi-Fi: menu → *Sync with home computer*. Works offline at the store and catches up at home; the newest change wins. Keeps *Create backup / Restore* so you can move phones.
 - **Home computer:** `web/serve.py` keeps the master copy (plus hourly backups) and serves the list to any browser at home.
 
 ## Path to the Android app

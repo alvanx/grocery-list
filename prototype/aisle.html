@@ -1295,7 +1295,7 @@ function note(msg, action, fn) {
 }
 function renderMenu() {
   if (menuMode === 'restore') {
-    menuEl.innerHTML = `<p class="m-p">Paste a backup you copied earlier. It replaces the current list (you can undo).</p><textarea id="restoreText" aria-label="Backup text"></textarea><p class="m-err" id="restoreErr" hidden></p><div class="m-row"><button class="btn" data-m="back">Cancel</button><button class="btn primary" data-m="do-restore">Restore</button></div>`;
+    menuEl.innerHTML = `<p class="m-p">Paste a backup you saved earlier. It replaces the current list (you can undo).</p><textarea id="restoreText" aria-label="Backup text"></textarea><p class="m-err" id="restoreErr" hidden></p><div class="m-row"><button class="btn" data-m="back">Cancel</button><button class="btn primary" data-m="do-restore">Restore</button></div>`;
     return;
   }
   if (menuMode === 'copy') {
@@ -1325,10 +1325,9 @@ function renderMenu() {
   menuEl.innerHTML = `<p class="m-sync"><i class="sdot ${dotOn ? 'account' : ''}"></i><span>${sync}</span></p>
     ${homeItems}
     <button class="m-item" data-m="tips">Show tips</button>
-    <button class="m-item" data-m="copy">Copy backup</button>
+    <button class="m-item" data-m="copy">Create backup</button>
     <button class="m-item" data-m="restore">Restore from backup</button>
     <hr>
-    <button class="m-item" data-m="sample">Load the sample list</button>
     <button class="m-item danger" data-m="empty">Clear everything</button>`;
 }
 menuBtn.innerHTML = I.more;
@@ -1347,7 +1346,7 @@ menuEl.addEventListener('click', e => {
     const json = JSON.stringify(state);
     let p;
     try { p = navigator.clipboard.writeText(json); } catch (err) { p = Promise.reject(err); }
-    p.then(() => { menuEl.hidden = true; note('Backup copied. Paste it into a note to keep it safe.'); },
+    p.then(() => { menuEl.hidden = true; note('Backup created and copied. Paste it into a note to keep it.'); },
            () => { menuMode = 'copy'; renderMenu(); });
     return;
   }
@@ -1366,14 +1365,13 @@ menuEl.addEventListener('click', e => {
     } catch (x) { err.hidden = false; err.textContent = "That text isn't a backup from this app. Copy the whole backup and try again."; }
     return;
   }
-  if (m === 'sample' || m === 'empty') {
+  if (m === 'empty') {
     const snap = snapshot();
     menuEl.hidden = true;
-    if (m === 'sample') { state = sample(); ui.hint = true; }
-    else { state = {v: 1, savedAt: 0, sample: false, stores: state.stores, cats: [], items: []}; ui.hint = false; }
+    state = {v: 1, savedAt: 0, sample: false, stores: state.stores, cats: [], items: []}; ui.hint = false;
     ui.store = 'all'; ui.only = false; ui.collapsed = {}; ui.openDone = {}; ui.tab = null; ui.lastCat = null;
     commit(); listEl.scrollTop = 0;
-    note(m === 'sample' ? 'Sample list loaded' : 'Cleared. Your stores are still here.', 'Undo', () => restore(snap));
+    note('Cleared. Your stores are still here.', 'Undo', () => restore(snap));
   }
 });
 
