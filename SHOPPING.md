@@ -1,46 +1,140 @@
-# Shopping: sending lists, prices, habits
+# Aisle: spec for v0.5 (sending lists to stores)
 
-Goal: take the Aisle list to a store (delivery or pickup), pick the right product at each store, and over time learn habits.
+Builds on [DESIGN.md](DESIGN.md) and [SPEC.md](SPEC.md) (v0.4).
 
-- **MS1**: know what's reachable, match list items to products, send lists. *(in progress)*
-- **MS2**: compare prices across stores.
-- **MS3**: learn habits: usual products (flexible when out of stock), what's running low, what kind of trip is due.
+**Goal:** go from the list to a filled store cart in a tap or two. The app learns what each person likes, so a short list ("coffee") turns into *their* coffee.
 
-Say **"send my Costco list"** (or Walmart, Thrive, Aldi…) in a Claude session on this repo. The steps Claude follows are in [.claude/skills/shop/SKILL.md](.claude/skills/shop/SKILL.md).
+Later milestones use the same data:
+- **v0.6:** compare prices across stores.
+- **v0.7:** spot what's running low and what kind of trip is due.
 
-## What each store allows
+## Principles
 
-| Store | Send a list | Prices | Past purchases |
-|---|---|---|---|
-| **Instacart stores** (whichever deliver to you) | **Yes.** Claude fills a cart; you check out in Instacart | You see them; Claude doesn't | Not shared by Instacart |
-| **Walmart** | **Yes, by link.** Claude finds products with HasData's Walmart server, then builds one "add to cart" link | **Yes**, from HasData | Receipts not reachable yet |
-| **Thrive Market** | **Checklist.** No API or connector can fill the cart | From receipts | **Yes**, from order emails |
+1. **Works without AI.** Every store gets a path that needs no assistant, even if it's only a checklist.
+2. **Your own AI is a bonus.** People can connect Aisle to the assistant they already use (Claude, ChatGPT…). Where stores won't let an app fill a cart, the assistant can, using its own store connections.
+3. **Every send reports back.** Whichever path is used, the app learns what was added, swapped or missing. If nothing reports back, the app asks the person.
+4. **Preferences are hints, not locks.** When something's out, the app picks the next best thing and says so, unless the person said "only this one".
 
-### Walmart setup (once)
+---
 
-1. Make a free HasData account (1,000 credits a month, about 100 Walmart searches; no card).
-2. In the Claude cloud environment's settings, add a **Network secret**: host `mcp.hasdata.com`, header `x-api-key`, value = your key. On your own computer, set `HASDATA_API_KEY` instead.
-3. Start a new session. The `walmart` server in [.mcp.json](.mcp.json) loads by itself.
+## 1. Preferences
 
-The Walmart cart link (`affil.walmart.com/cart/addToCart?items=ID|QTY,…`) isn't documented by Walmart. It needs a real test.
+Each item can carry two layers. Both are optional and filled in over time, never through a setup form.
 
-## Usual products
+**What I like (any store)**
+- Brands, in order of preference
+- Must-haves: organic, gluten-free, unscented…
+- Avoid: brands or ingredients
+- A short note: "whole bean, medium roast"
 
-Your choices and history live in a private Google Sheet, **Aisle usual products**, never in this repo (it's public).
+**My usual at each store**
+- Product name, size, photo, the store's product number, last price
+- How strict to be:
 
-- **Usual products** tab: for each list item and store, the product you normally buy and how strict to be.
-- **Purchases** tab: one row per receipt line. Times bought, last bought and last price are calculated from it.
-
-| Match | Meaning | Example |
+| Setting | Meaning | Example |
 |---|---|---|
 | **Exact** | Only this product. If it's missing, ask | One specific peanut butter |
-| **Brand** | Same brand or line, any size | Free & Clear dish soap |
-| **Similar** | Anything that fits | Bananas, lemons |
+| **Brand** | Same brand or line, closest size | A dish soap brand |
+| **Similar** | Anything that fits the item and the "what I like" layer | Bananas |
 
-When you swap a product in a cart, Claude updates the sheet, so preferences follow what's actually in stock.
+**How preferences get filled in**
+- **Asked once:** the first time an item is sent to a store, the review screen asks one quick question: pick a product, or "any brand is fine".
+- **Learned:** whatever ends up in the cart becomes the usual. A swap the person keeps becomes the new usual.
+- **Told:** "I only buy unscented" said to a connected assistant is saved too.
 
-## Open gaps
+Where to see them: the item's **⋮** → **Preferences**.
 
-- **Walmart history:** forward receipts, or connect a purchase-history service (third party; privacy tradeoff).
-- **Thrive sending:** checklist for now. Claude in Chrome could fill the cart in your own browser.
-- **Instacart prices (MS2):** Claude can't read them, and they often run higher than in store. Walmart prices come from HasData.
+## 2. Ways to send, store by store
+
+| Store | Without AI | With the person's assistant |
+|---|---|---|
+| **Instacart stores** (Costco, Aldi, Hy-Vee, Target…) | **Instacart shopping-list link.** The app sends the list with hints (brands, organic and similar, exact product numbers). Instacart opens with items matched; the person picks the store (Instacart remembers it) and adds everything. Needs Instacart's developer program. | The assistant's Instacart connection searches the real store and fills the cart. |
+| **Walmart** | **Review screen, then one "add to cart" link.** The app suggests a product per item, the person fixes any wrong picks, and Walmart's cart opens filled. The link isn't documented by Walmart; it works once signed in with a store set. | Walmart's own app inside ChatGPT, after linking a Walmart account. |
+| **Kroger stores** (later) | Kroger offers an official cart connection. | — |
+| **Thrive Market and others** | **Checklist:** each item with its usual product and size, to check off in the store's own app. | An assistant that can use a browser. |
+
+## 3. The send flow
+
+1. In a store view, tap **Send to Costco**.
+2. **Review screen:** one row per item.
+   - The suggested product (or "Instacart will match").
+   - **New:** no preference yet. One tap to pick or say "any is fine".
+   - **Not sold here:** see section 4.
+3. Tap **Send**. The cart opens in the store's app or site.
+4. The items change to **In cart · Costco**: still on the list, greyed, not yet checked off.
+5. Next time the app opens: **"Did your Costco order go through?"**
+   - **Yes:** everything is checked off, and purchase dates are recorded (they power v0.4 suggestions).
+   - **Some were missing:** tap the missing ones. They go back on the list (section 4).
+
+With an assistant, steps 1–4 happen in the chat instead. The assistant reports the results, so step 5 is usually already answered.
+
+## 4. Can't find
+
+| Situation | What happens |
+|---|---|
+| **The store doesn't sell it** (cilantro at Costco) | It stays on the list, tagged "not at Costco", and isn't sent there again. If it has another store tag, it moves there. |
+| **The usual product is out** | **Brand / Similar:** the next best match by the person's preferences, marked as a swap. **Exact:** ask first. |
+| **Out of stock at delivery time** | The store's own replacement settings handle it. If the item didn't arrive, the "anything missing?" question catches it. |
+
+Nothing is dropped silently.
+
+## 5. Connecting your own assistant (MCP)
+
+This extends "Connect any AI" in [SPEC.md](SPEC.md). The person adds Aisle as a connector in their assistant once. After that, any of these works:
+
+- In the assistant: **"Send my Costco list to Instacart."**
+- In the app: **Send with my assistant** opens the assistant with that request already typed, where the assistant allows it. Otherwise it's copied, ready to paste.
+
+**What Aisle offers the assistant**
+
+| Tool | What it does |
+|---|---|
+| **Get the list for a store** | Items still needed there, with quantities and both preference layers, including the usual product's number at that store. It also returns short instructions: match by these rules, then report back. |
+| **Report a send** | For each item: added, swapped, not found or skipped. Also the product, brand, size, the store's product number, price, quantity and a cart link. |
+| **Save a preference** | Saves what the person says in the chat ("only unscented"). |
+| **Add, read, check off** | As in SPEC.md. |
+
+A ready-made **"Send my list to a store"** prompt makes it one click in assistants that support saved prompts.
+
+**What comes back, and why it matters**
+
+| Data | Used for |
+|---|---|
+| The product picked at each store | Next send is exact: no search, no guessing |
+| Swaps the person kept | Preferences follow what's actually in stock |
+| Not found | Remember what a store doesn't sell, and move to the next store |
+| Price | Price history per store (v0.6 comparisons) |
+| Date and quantity | When things run low (v0.7) |
+
+If the assistant doesn't report back, the app asks "anything missing?" as in section 3, so the history stays complete.
+
+## 6. What this needs
+
+- **An online server with sign-in.** It's needed for the assistant connection, to keep store keys off phones, and for other people's phones. SPEC.md already picked Cloudflare. Home sync can stay for personal use.
+- **Instacart developer program:** a free account, then approval for the full key. Approval asks for a short screen recording of the app.
+- **Product search for Walmart's review screen:**
+  - **HasData:** paid per search; it scrapes Walmart's site, so check its terms before launch.
+  - **Walmart's affiliate program:** read-only; needs approval.
+- **Privacy:** purchase data stays with each person, and they can export or delete it.
+
+## 7. Build order
+
+1. **Preferences on items, the "In cart" state and the "did it go through?" check.** Works today, with no server.
+2. **Checklist send.** Works for any store.
+3. **Online server, sign-in and the assistant connection.** This is the biggest step: Instacart and Walmart become possible through the person's own assistant.
+4. **Instacart link**, once the key is approved.
+5. **Walmart review screen.**
+6. **Price history and comparison** (v0.6).
+
+## Open questions
+
+1. Should **In cart** items stay visible on the list, or fold away like lookout items?
+2. The list has no quantities yet (DESIGN.md: "x2" in the name). Sending defaults to 1. Is that enough?
+
+---
+
+## Today (personal setup)
+
+Until the above exists, a Claude session on this repo can send the list. Say **"send my Costco list"**; the steps are in [.claude/skills/shop/SKILL.md](.claude/skills/shop/SKILL.md). It's an early version of section 5.
+
+Personal history and usual products live in a private Google Sheet, never in this repo, because the repo is public.

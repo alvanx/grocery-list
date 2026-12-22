@@ -79,7 +79,7 @@ In order of effort:
 
 1. **Phone dictation (already works).** Tap the keyboard mic in the add bar. Extend the paste/typing rules so that "milk, eggs and dish soap" becomes 3 items.
 2. **Paste anything (already designed).** Recipe ingredient lists, a text from your partner, a Keep note. Every line or comma-separated entry becomes an item, matched to existing items so there are no duplicates.
-3. **Connect any AI (MCP).** "MCP" is a standard plug that lets AI assistants (Claude, ChatGPT and others) use an app. Tell any assistant "add the ingredients for this recipe to my grocery list" and it does.
+3. **Connect any AI (MCP).** "MCP" is a standard plug that lets AI assistants (Claude, ChatGPT and others) use an app. Tell any assistant "add the ingredients for this recipe to my grocery list" and it does. Sending the list to store carts through the assistant is in [SHOPPING.md](SHOPPING.md) (v0.5).
    - What the AI can do: add items (with store and lookout options), read the current list, and check things off.
    - Same rules as typing: names already on file come back instead of being duplicated.
    - Needs the list stored online. **Decided: yes** (see Hosting).
