@@ -5,6 +5,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.ViewGroup
 import android.widget.FrameLayout
+import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -14,17 +15,57 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewClientCompat
+import org.json.JSONObject
+import java.net.HttpURLConnection
+import java.net.URL
+import java.util.concurrent.Executors
 
 /**
  * Shows the grocery list page, which is bundled inside the app.
  *
  * The page is served from https://appassets.androidplatform.net so that it counts as a
  * normal secure web page: its saved list (localStorage) stays put between launches and
- * copy/paste works. The list lives only on this phone.
+ * copy/paste works. The list is kept on this phone, and can sync with the home computer
+ * (web/serve.py) over home Wi-Fi: the page asks [Net] to make those requests, since a web
+ * page on its own may not call a plain http:// address on the home network.
  */
 class MainActivity : ComponentActivity() {
 
     private lateinit var web: WebView
+    private val net = Executors.newSingleThreadExecutor()
+
+    /** Lets the page reach the home computer. Answers come back through window.__aisleNet. */
+    inner class Net {
+        @JavascriptInterface
+        fun request(id: Int, method: String, url: String, body: String) {
+            net.execute {
+                var status = 0
+                var text = ""
+                try {
+                    require(url.startsWith("http://") || url.startsWith("https://"))
+                    val c = URL(url).openConnection() as HttpURLConnection
+                    c.requestMethod = method
+                    c.connectTimeout = 4000
+                    c.readTimeout = 10000
+                    if (method != "GET" && body.isNotEmpty()) {
+                        val bytes = body.toByteArray()
+                        c.doOutput = true
+                        c.setFixedLengthStreamingMode(bytes.size)
+                        c.setRequestProperty("Content-Type", "application/json")
+                        c.outputStream.use { it.write(bytes) }
+                    }
+                    status = c.responseCode
+                    text = (if (status < 400) c.inputStream else c.errorStream)
+                        ?.bufferedReader()?.use { it.readText() } ?: ""
+                    c.disconnect()
+                } catch (e: Exception) {
+                    status = 0
+                }
+                val js = "window.__aisleNet && window.__aisleNet($id, $status, ${JSONObject.quote(text)})"
+                web.post { web.evaluateJavascript(js, null) }
+            }
+        }
+    }
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -44,6 +85,7 @@ class MainActivity : ComponentActivity() {
             settings.domStorageEnabled = true
             settings.allowFileAccess = false
             settings.allowContentAccess = false
+            addJavascriptInterface(Net(), "AisleNative")
             webViewClient = object : WebViewClientCompat() {
                 override fun shouldInterceptRequest(
                     view: WebView,
