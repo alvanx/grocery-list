@@ -129,7 +129,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .done .name{text-decoration:line-through;text-decoration-color:var(--faint)}
 .tags{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:46%;padding-right:4px}
 .tag{font:700 11px/1 var(--f-ui);letter-spacing:.02em;color:var(--c);padding:4px 7px;border-radius:99px;background:color-mix(in srgb,var(--c) 13%,transparent)}
-.tag.once{color:var(--muted);background:none;box-shadow:inset 0 0 0 1px var(--line)}
+.tag.once,.tag.any{color:var(--muted);background:none;box-shadow:inset 0 0 0 1px var(--line)}
 .done .tag{opacity:.65}
 .done-t{display:flex;align-items:center;gap:6px;height:36px;margin-left:30px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--muted);font:13.5px var(--f-ui)}
 .done-t .chev{display:grid;transition:transform .15s;transform:rotate(-90deg)}
@@ -163,6 +163,17 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .sorting .cat-b,.sorting .tips,.sorting .add-cat{display:none}
 .sorting .cat-h{position:static}
 
+.look{margin-top:14px;border-top:1px dashed var(--line);padding-top:4px}
+.look-t{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:0 4px;border:0;border-radius:10px;background:none;color:var(--ink);font:700 17px/1.15 var(--f-head);text-align:left}
+.look-t .eye{font-size:16px}
+.look-t .sub{flex:1;min-width:0;font:13px var(--f-ui);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.look-t .chev{display:grid;color:var(--muted);transition:transform .15s;transform:rotate(-90deg)}
+.look-t[aria-expanded="true"] .chev{transform:none}
+.look.drop .look-t{background:var(--accent-soft)}
+.look .box{border-style:dotted}
+.lnote{display:block;margin-top:2px;font-size:12.5px;color:var(--muted)}
+.note-in{flex:1;min-width:140px;height:34px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:var(--bg);color:var(--ink);font:16px var(--f-ui);outline:0}
+.note-in:focus{border-color:var(--accent)}
 .add-cat{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:44px;margin-top:10px;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--muted);font:700 14px var(--f-ui)}
 .tips{margin:10px 0 4px;padding:8px 6px 10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;font-size:13.5px;line-height:1.35}
 .tips-h{display:flex;align-items:center;gap:8px}
@@ -197,6 +208,7 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .foot p{margin:8px 4px 0;color:var(--muted);font-size:13.5px}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .duo.one{grid-template-columns:minmax(0,1fr)}
+.eye-row{display:block;width:100%;min-height:40px;margin-top:2px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:700 14.5px var(--f-ui);text-align:center}
 .big{display:flex;align-items:center;gap:8px;min-height:62px;padding:8px 12px;border:2px solid var(--accent);border-radius:14px;background:var(--accent);color:var(--accent-ink);text-align:left;font:13.5px/1.3 var(--f-ui)}
 .big>span{flex:1;min-width:0;overflow-wrap:anywhere}
 .big b{display:block;font-size:16px}
@@ -313,11 +325,11 @@ function sample() {
   const now = Date.now(), H = 3600e3;
   const stores = [{id:'costco', name:'Costco', color:0}, {id:'aldi', name:'Aldi', color:1}, {id:'walmart', name:'Walmart', color:2}];
   const spec = [
-    ['Produce', ['Bananas', 'Avocados|costco aldi', 'Baby spinach', 'Lemons', 'Cilantro', '-Strawberries|costco', '-Garlic', '-Yellow onions', '-Sweet potatoes|aldi']],
+    ['Produce', ['?Ramps#spring only, farmers market', 'Bananas', 'Avocados|costco aldi', 'Baby spinach', 'Lemons', 'Cilantro', '-Strawberries|costco', '-Garlic', '-Yellow onions', '-Sweet potatoes|aldi']],
     ['Dairy & eggs', ['Eggs, 24 pack|costco', 'Greek yogurt|aldi', 'Oat milk', '-Butter', '-Shredded mozzarella|aldi', '-Sharp cheddar']],
     ['Meat & fish', ['Chicken thighs|costco', 'Ground turkey|aldi', '-Salmon fillets|costco', '-Bacon']],
     ['Bakery', ['Sourdough loaf', '!Birthday candles|walmart', '-Tortillas|walmart', '-Bagels']],
-    ['Pantry', ['Olive oil|costco', 'Pasta|aldi', 'Peanut butter', 'Coffee beans|costco', '!Saffron (paella night)', '-Jasmine rice|costco', '-Canned tomatoes', '-Black beans', '-Maple syrup|costco']],
+    ['Pantry', ['Olive oil|costco', 'Pasta|aldi', 'Peanut butter', 'Coffee beans|costco', '!Saffron (paella night)', '?Calabrian chili paste|aldi walmart#only if under $8', '-Jasmine rice|costco', '-Canned tomatoes', '-Black beans', '-Maple syrup|costco']],
     ['Frozen', ['Frozen berries|costco', '-Frozen peas', '-Ice cream']],
     ['Household', ['Paper towels|costco', 'Dish soap|walmart', '-Trash bags|costco walmart', '-Light bulbs|walmart', '-Laundry pods|costco']],
     ['Snacks', ['Tortilla chips|aldi', 'Dark chocolate|aldi', '-Almonds|costco']]
@@ -328,11 +340,12 @@ function sample() {
     const c = {id: uid(), name: cname};
     cats.push(c);
     for (let s of rows) {
-      const done = s[0] === '-', once = s[0] === '!';
-      if (done || once) s = s.slice(1);
-      const [name, st] = s.split('|');
+      const done = s[0] === '-', once = s[0] === '!', look = s[0] === '?';
+      if (done || once || look) s = s.slice(1);
+      const [main, lookNote] = s.split('#');
+      const [name, st] = main.split('|');
       k++;
-      items.push({id: uid(), name, cat: c.id, stores: st ? st.split(' ') : [], once, done, doneAt: done ? now - k * 5 * H : 0, addedAt: now - 30 * 24 * H});
+      items.push({id: uid(), name, cat: c.id, stores: st ? st.split(' ') : [], once, look, lookNote: lookNote || '', done, doneAt: done ? now - k * 5 * H : 0, addedAt: now - 30 * 24 * H});
     }
   }
   const byName = n => cats.find(c => c.name === n).id;
@@ -350,19 +363,19 @@ function clean(s) {
   const items = s.items.filter(i => i && i.id && i.name && cids.has(String(i.cat))).map(i => ({
     id: String(i.id), name: String(i.name), cat: String(i.cat),
     stores: (Array.isArray(i.stores) ? i.stores : []).map(String).filter(x => sids.has(x)),
-    once: !!i.once, done: !!i.done, doneAt: +i.doneAt || 0, addedAt: +i.addedAt || 0
+    once: !!i.once, look: !!i.look && !i.done, lookNote: String(i.lookNote || ''), done: !!i.done, doneAt: +i.doneAt || 0, addedAt: +i.addedAt || 0
   }));
   return {v: 1, savedAt: +s.savedAt || 0, sample: !!s.sample, stores, cats, items};
 }
 
-const UI0 = {view: 'list', store: 'all', only: false, tab: null, collapsed: {}, openDone: {}, hint: true};
+const UI0 = {view: 'list', store: 'all', only: false, tab: null, collapsed: {}, openDone: {}, hint: true, lookOpen: false};
 function loadState() { try { const r = localStorage.getItem(LS); if (r) return clean(JSON.parse(r)); } catch (e) {} return null; }
 function loadUI() { try { const r = localStorage.getItem(LSUI); if (r) return Object.assign({}, UI0, JSON.parse(r)); } catch (e) {} return Object.assign({}, UI0); }
 function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
 function saveUI() {
   try {
-    const {view, store, only, tab, collapsed, openDone, hint} = ui;
-    localStorage.setItem(LSUI, JSON.stringify({view, store, only, tab, collapsed, openDone, hint}));
+    const {view, store, only, tab, collapsed, openDone, hint, lookOpen} = ui;
+    localStorage.setItem(LSUI, JSON.stringify({view, store, only, tab, collapsed, openDone, hint, lookOpen}));
   } catch (e) {}
 }
 
@@ -379,7 +392,10 @@ function restore(snap) { state = clean(JSON.parse(snap)); commit(); }
 
 function visibleIn(i, s, only) { return s === 'all' || i.stores.includes(s) || (!only && i.stores.length === 0); }
 const visible = i => visibleIn(i, ui.store, ui.only);
-const needIn = cid => state.items.filter(i => i.cat === cid && !i.done && visible(i)).length;
+const toBuy = i => !i.done && !i.look;
+const needIn = cid => state.items.filter(i => i.cat === cid && toBuy(i) && visible(i)).length;
+// Lookout items: things you might not find. Their stores mean "maybe at" (none = anywhere). They have their own folded section, not a place in the categories or counts.
+const lookHere = () => state.items.filter(i => i.look && visible(i) && (ui.view !== 'tabs' || i.cat === ui.tab));
 // A store can keep its own category order (its aisle order); otherwise the main order applies.
 function orderedCats() {
   const s = ui.store !== 'all' && store(ui.store);
@@ -389,7 +405,7 @@ function orderedCats() {
   return state.cats.slice().sort((a, b) => rank(a) - rank(b));
 }
 function visibleCats() {
-  return orderedCats().filter(c => (ui.store === 'all' && !isNoCat(c)) || ui.renaming === c.id || (ui.line && ui.line.cat === c.id) || state.items.some(i => i.cat === c.id && visible(i)));
+  return orderedCats().filter(c => (ui.store === 'all' && !isNoCat(c)) || ui.renaming === c.id || (ui.line && ui.line.cat === c.id) || state.items.some(i => i.cat === c.id && !i.look && visible(i)));
 }
 function sortStores(ids) { const set = new Set(ids); return state.stores.map(s => s.id).filter(id => set.has(id)); }
 
@@ -547,10 +563,10 @@ function render() {
 }
 
 function renderTop() {
-  const allN = state.items.filter(i => !i.done).length;
+  const allN = state.items.filter(toBuy).length;
   let h = `<button class="chip${ui.store === 'all' ? ' on' : ''}" data-store="all" aria-pressed="${ui.store === 'all'}">All <span class="n">${allN}</span></button>`;
   for (const s of state.stores) {
-    const n = state.items.filter(i => !i.done && visibleIn(i, s.id, false)).length;
+    const n = state.items.filter(i => toBuy(i) && visibleIn(i, s.id, false)).length;
     h += `<button class="chip${ui.store === s.id ? ' on' : ''}" data-store="${s.id}" aria-pressed="${ui.store === s.id}" style="--c:var(--st${s.color})"><i class="dot"></i>${esc(s.name)} <span class="n">${n}</span></button>`;
   }
   h += ui.addingStore
@@ -589,20 +605,27 @@ const tidy = v => String(v).replace(/\s+/g, ' ').trim();
 function rowHTML(it) {
   const tags = it.stores.filter(s => s !== ui.store).map(store).filter(Boolean)
     .map(s => `<span class="tag" style="--c:var(--st${s.color})">${esc(s.name)}</span>`).join('') +
-    (it.once ? '<span class="tag once">One-off</span>' : '');
+    (it.once ? '<span class="tag once">One-off</span>' : '') +
+    (it.look && !it.stores.length && ui.store !== 'all' ? '<span class="tag any">Anywhere</span>' : '');
   const check = `<button class="check" data-act="check" role="checkbox" aria-checked="${it.done}" aria-label="${it.done ? 'Put back on list' : 'Check off'}: ${esc(it.name)}">${BOX}</button>`;
   const grip = `<span class="grip" data-grip="item" aria-hidden="true">${I.grip}</span>`;
-  const kebab = `<button class="icon-btn kebab" data-act="opts" aria-label="Options for ${esc(it.name)}" aria-expanded="${ui.opts === it.id}" title="Stores, one-off, move, delete">${I.dots}</button>`;
+  const kebab = `<button class="icon-btn kebab" data-act="opts" aria-label="Options for ${esc(it.name)}" aria-expanded="${ui.opts === it.id}" title="Stores, one-off, keep an eye out, move, delete">${I.dots}</button>`;
   if (ui.line && ui.line.mode === 'edit' && ui.line.id === it.id) {
     return `<div class="item line-row${it.done ? ' done' : ''}" data-id="${it.id}">${grip}${check}<form class="line-form" data-lineform><input class="line-in" id="line-in" value="${esc(it.name)}" aria-label="Item name" enterkeyhint="${it.done ? 'done' : 'next'}" autocomplete="off" autocapitalize="sentences"></form>${kebab}</div>`;
   }
-  return `<div class="item${it.done ? ' done' : ''}${ui.opts === it.id ? ' has-opts' : ''}" data-id="${it.id}">${grip}${check}<span class="name" data-act="edit">${esc(it.name)}</span>${tags ? `<span class="tags">${tags}</span>` : ''}${kebab}</div>`;
+  const lnote = it.look && it.lookNote ? `<span class="lnote">${esc(it.lookNote)}</span>` : '';
+  return `<div class="item${it.done ? ' done' : ''}${ui.opts === it.id ? ' has-opts' : ''}" data-id="${it.id}">${grip}${check}<span class="name" data-act="edit">${esc(it.name)}${lnote}</span>${tags ? `<span class="tags">${tags}</span>` : ''}${kebab}</div>`;
 }
 function optsHTML(it) {
   const none = it.stores.length === 0;
   const others = state.cats.filter(c => c.id !== it.cat);
   return `<div class="opts" data-opts="${it.id}">
-    <div class="where" role="group" aria-label="Where to buy"><span class="lbl">Buy at</span>
+    <div class="where" role="group" aria-label="Status"><span class="lbl">Status</span>
+      <button class="sopt${it.look ? '' : ' on'}" data-look="0" aria-pressed="${!it.look}">Buy it</button>
+      <button class="sopt${it.look ? ' on' : ''}" data-look="1" aria-pressed="${it.look}">👀 Keep an eye out</button>
+    </div>
+    ${it.look ? `<div class="where"><input class="note-in" data-note value="${esc(it.lookNote)}" placeholder="Note, e.g. only if under $15" aria-label="Note for ${esc(it.name)}" enterkeyhint="done" autocomplete="off"></div>` : ''}
+    <div class="where" role="group" aria-label="Where to buy"><span class="lbl">${it.look ? 'Maybe at' : 'Buy at'}</span>
       <button class="sopt${none ? ' on' : ''}" data-sopt="" aria-pressed="${none}">Anywhere</button>
       ${state.stores.map(s => { const on = it.stores.includes(s.id); return `<button class="sopt${on ? ' on' : ''}" data-sopt="${s.id}" aria-pressed="${on}" style="--c:var(--st${s.color})"><i class="dot"></i>${esc(s.name)}</button>`; }).join('')}
     </div>
@@ -616,12 +639,12 @@ function optsHTML(it) {
 }
 function itemHTML(it) { return rowHTML(it) + (ui.opts === it.id ? optsHTML(it) : ''); }
 function lineHTML(c) {
-  return `<div class="item line-row new" data-line>${'<span class="grip" aria-hidden="true"></span>'}<span class="check" aria-hidden="true"><span class="box"></span></span><form class="line-form" data-lineform><input class="line-in" id="line-in" placeholder="New item" aria-label="New item in ${esc(c.name)}" enterkeyhint="next" autocomplete="off" autocapitalize="sentences"></form><button class="icon-btn kebab" data-act="line-opts" aria-label="Options for the new item" title="Stores, one-off, move, delete">${I.dots}</button></div>`;
+  return `<div class="item line-row new" data-line>${'<span class="grip" aria-hidden="true"></span>'}<span class="check" aria-hidden="true"><span class="box"></span></span><form class="line-form" data-lineform><input class="line-in" id="line-in" placeholder="New item" aria-label="New item in ${esc(c.name)}" enterkeyhint="next" autocomplete="off" autocapitalize="sentences"></form><button class="icon-btn kebab" data-act="line-opts" aria-label="Options for the new item" title="Stores, one-off, keep an eye out, move, delete">${I.dots}</button></div>`;
 }
 
 // mode: 'list' (the All tab) or 'solo' (a category's own tab)
 function catHTML(c, mode) {
-  const ok = i => i.cat === c.id && visible(i);
+  const ok = i => i.cat === c.id && !i.look && visible(i);
   const solo = mode !== 'list';
   const need = state.items.filter(i => ok(i) && !i.done);
   const done = state.items.filter(i => ok(i) && i.done).sort((a, b) => b.doneAt - a.doneAt);
@@ -650,6 +673,17 @@ function catHTML(c, mode) {
     </div></section>`;
 }
 
+function lookHTML() {
+  const ls = lookHere();
+  if (!ls.length) return '';
+  const open = !!ui.lookOpen;
+  const peek = open ? '' : ls.slice(0, 3).map(i => i.name).join(', ') + (ls.length > 3 ? '…' : '');
+  return `<section class="look">
+    <button class="look-t" data-act="look-fold" aria-expanded="${open}"><span class="eye" aria-hidden="true">👀</span>Keep an eye out <span class="count">${ls.length}</span><span class="sub">${esc(peek)}</span><span class="chev">${I.chev}</span></button>
+    <div class="items" data-zone="look"${open ? '' : ' hidden'}>${ls.map(itemHTML).join('')}</div>
+  </section>`;
+}
+
 function tipsHTML() {
   return `<aside class="tips" aria-label="Tips">
     <div class="tips-h"><b>Try it out</b><span class="tips-sub">${state.sample ? 'This is a sample list.' : ''}</span><button class="icon-btn sm" data-act="tips-x" aria-label="Hide tips">${I.x}</button></div>
@@ -660,6 +694,7 @@ function tipsHTML() {
       <li>Each store can have its own category order. Select it and drag categories by their handle. Tap <b>Costco</b> to see one.</li>
       <li>Hold an item, or its handle, to drag it anywhere, even onto a category tab or a store. Its <b>⋮</b> button has the rest.</li>
       <li>Tap a category tab to see just that category, or <b>All</b> for everything. Swipe sideways to switch.</li>
+      <li><b>👀 Keep an eye out</b> (at the bottom) holds things you might not find. In a store, you only see what might be there. Check one off when you find it.</li>
     </ul>
     ${state.sample ? `<p class="tips-f">For your own list: menu (three dots), Clear everything.</p>` : ''}
   </aside>`;
@@ -679,9 +714,11 @@ function renderList() {
   if (ui.view === 'tabs') {
     const c = cat(ui.tab);
     h += c ? `<div id="cats">${catHTML(c, 'solo')}</div>` : emptyHTML();
+    h += lookHTML();
   } else {
     const secs = visibleCats().map(c => catHTML(c, 'list')).join('');
     h += secs ? `<div id="cats">${secs}</div>` : emptyHTML();
+    h += lookHTML();
     if (secs && ui.store === 'all') h += `<button class="add-cat" data-act="add-cat">${I.plus} New category</button>`;
   }
   listEl.innerHTML = h;
@@ -729,21 +766,22 @@ listEl.addEventListener('input', keepLineVisible);
 
 /* ---------- find or add ---------- */
 const key = s => norm(s).replace(/[^a-z0-9]/g, '');
-// "@costco" marks a store, "@anywhere" clears stores, "@once" makes a one-off.
+// "@costco" marks a store, "@anywhere" clears stores, "@once" makes a one-off, "@lookout" keeps an eye out.
 function parseQuery(raw) {
   const tags = [];
-  let any = false, once = false;
+  let any = false, once = false, look = false;
   const name = raw.replace(/(^|\s)@(\S*)/g, (m, sp, t) => {
     if (!t) return sp;
     const tn = key(t);
     if (!tn) return m;
     if (tn === 'any' || tn === 'anywhere') { any = true; return sp; }
     if (tn === 'once' || tn === 'oneoff') { once = true; return sp; }
+    if (tn === 'lookout' || tn === 'look') { look = true; return sp; }
     const s = state.stores.find(x => key(x.name).startsWith(tn));
     if (s) { if (!tags.includes(s.id)) tags.push(s.id); return sp; }
     return m;
   }).replace(/\s+/g, ' ').trim();
-  return {name, tags, any, once};
+  return {name, tags, any, once, look};
 }
 function subseq(n, q) { let j = 0; for (let i = 0; i < n.length && j < q.length; i++) if (n[i] === q[j]) j++; return j === q.length; }
 function score(n, qn) {
@@ -773,9 +811,10 @@ function ago(t) {
 function addTarget() {
   return {stores: ui.store !== 'all' ? [ui.store] : [], once: false};
 }
-function newWhere(pq, forceOnce) {
+// as: 'once' or 'look' when picked with a button.
+function newWhere(pq, as) {
   const t = addTarget();
-  return {stores: pq.any ? [] : pq.tags.length ? sortStores(pq.tags) : t.stores, once: !!(forceOnce || pq.once || t.once)};
+  return {stores: pq.any ? [] : pq.tags.length ? sortStores(pq.tags) : t.stores, once: !!(as === 'once' || pq.once || t.once), look: !!(as === 'look' || pq.look)};
 }
 function ensureCat() {
   let c = state.cats.find(isNoCat);
@@ -878,7 +917,7 @@ function lookUp(pq) {
   const qn = norm(pq.name);
   const r = state.items.map(i => {
     const l = likeness(qn, i.name);
-    return {i, l, s: score(norm(i.name), qn), t: l > 3.5 ? 2 : l >= 3 && qn.length > 3 ? 1 : 0, off: i.done ? 1 : 0, away: covers(i, pq) ? 0 : 1};
+    return {i, l, s: score(norm(i.name), qn), t: l > 3.5 ? 2 : l >= 3 && qn.length > 3 ? 1 : 0, off: i.done ? 2 : i.look ? 1 : 0, away: covers(i, pq) ? 0 : 1};
   }).filter(x => x.l || x.s).sort((a, b) => b.t - a.t || (a.t ? a.off - b.off || a.away - b.away : 0) ||
     b.l - a.l || b.s - a.s || a.off - b.off || a.away - b.away || a.i.name.localeCompare(b.i.name));
   if (r.length && r[0].t) return {kind: r[0].t === 2 ? 'same' : 'typo', hit: r[0].i, more: []};
@@ -886,43 +925,48 @@ function lookUp(pq) {
 }
 
 /* ---------- already on a list ---------- */
-const storesFor = pq => newWhere(pq, false).stores;
+const storesFor = pq => newWhere(pq).stores;
 // Is the item already on the list you're adding to? An "anywhere" item is on every list, unless you typed a store.
-function covers(it, pq) {
+function covers(it, pq) { return it.look === pq.look && inStores(it, pq); }
+function inStores(it, pq) {
   const to = storesFor(pq);
   return !to.length || (it.stores.length ? to.every(s => it.stores.includes(s)) : !pq.tags.length);
 }
 const joined = (a, last) => a.map((x, k) => (k ? (k === a.length - 1 ? ` ${last || 'and'} ` : ', ') : '') + x).join('');
 const storeTxt = (ids, last) => joined(ids.map(id => store(id).name), last);
-const storeHTML = ids => joined(ids.map(id => `<span class="st" style="--c:var(--st${store(id).color})"><i class="dot"></i>${esc(store(id).name)}</span>`));
+const storeHTML = (ids, last) => joined(ids.map(id => `<span class="st" style="--c:var(--st${store(id).color})"><i class="dot"></i>${esc(store(id).name)}</span>`), last);
 const listTxt = ids => ids.length ? `your ${storeTxt(ids)} list${ids.length > 1 ? 's' : ''}` : 'your list';
 const inCat = it => { const c = cat(it.cat); return !c || isNoCat(c) ? '' : `, in ${c.name}`; };
 
 // Uses an item you already have instead of adding another: puts it on the list you're adding to, or with "only", moves it there.
 function reuse(it, pq, only) {
   const to = storesFor(pq), was = it.stores, back = it.done, here = covers(it, pq);
-  if (!here) it.stores = sortStores(only ? to : was.concat(to));
-  it.done = false; it.doneAt = 0;
+  if (!inStores(it, pq)) it.stores = sortStores(only ? to : was.concat(to));
+  it.done = false; it.doneAt = 0; it.look = pq.look;
+  if (it.look) { ui.lookOpen = true; return {msg: `${here ? 'Already keeping' : 'Keeping'} an eye out for ${it.name}${it.stores.length ? `, maybe at ${storeTxt(it.stores, 'or')}` : ''}`, changed: !here}; }
   const msg = only && !here ? (back ? `${it.name} is back, on ${listTxt(to)} only` : `${it.name} moved from ${storeTxt(was)} to ${storeTxt(to)}`)
     : `${it.name} is ${back ? 'back' : here ? 'already' : 'now'} on ${listTxt(it.stores)}${inCat(it)}`;
   return {msg, changed: back || !here};
 }
 // The "Already on your Costco list" card. Same words in the search box and in the list; the list's version is smaller.
 function foundHTML(it, kind, pq, small) {
-  const to = storesFor(pq), here = covers(it, pq), all = here ? it.stores : sortStores(it.stores.concat(to));
-  const typo = kind === 'typo', pair = !here && it.stores.length > 0, exact = norm(pq.name) === norm(it.name);
+  const to = storesFor(pq), here = covers(it, pq), all = inStores(it, pq) ? it.stores : sortStores(it.stores.concat(to));
+  const eye = it.look || pq.look, typo = kind === 'typo', pair = !eye && !here && it.stores.length > 0, exact = norm(pq.name) === norm(it.name);
   const lists = it.stores.length ? `on your ${storeHTML(it.stores)} list${it.stores.length > 1 ? 's' : ''}` : 'on your list';
-  const head = typo ? `Did you mean ${esc(it.name)}?` : it.done ? "You've bought this before" : `Already ${lists}`;
+  const head = typo ? `Did you mean ${esc(it.name)}?` : it.look ? "You're keeping an eye out for this" : it.done ? "You've bought this before" : `Already ${lists}`;
   const from = it.stores.length ? storeHTML(it.stores) : '';
-  const line = typo ? (it.done ? `Checked off ${ago(it.doneAt)}${from && ', from ' + from}` : lists[0].toUpperCase() + lists.slice(1)) + esc(inCat(it))
+  const line = it.look ? `${typo ? "You're keeping an eye out for it" : esc(it.name)}, maybe ${it.stores.length ? 'at ' + storeHTML(it.stores, 'or') : 'anywhere'}`
+    : typo ? (it.done ? `Checked off ${ago(it.doneAt)}${from && ', from ' + from}` : lists[0].toUpperCase() + lists.slice(1)) + esc(inCat(it))
     : it.done ? `${esc(it.name)}, checked off ${ago(it.doneAt)}${from && ' · ' + from}` : esc(it.name + inCat(it));
   const yes = t => typo ? 'Yes, ' + t[0].toLowerCase() + t.slice(1) : t;
-  const go = pair ? [all.length > 2 ? `Put on all ${all.length}` : 'Put on both', storeTxt(all)]
+  const go = eye ? (here ? [yes('Show it'), 'Under Keep an eye out'] : !pq.look ? [yes('Put on list'), `To ${listTxt(all)}`]
+      : it.look ? [yes('Look there too'), storeTxt(all, 'or')] : [yes('Keep an eye out'), it.done ? "Not on this trip's list" : 'Takes it off your to-buy list'])
+    : pair ? [all.length > 2 ? `Put on all ${all.length}` : 'Put on both', storeTxt(all)]
     : it.done ? [yes('Add it back'), `To ${listTxt(all)}${inCat(it)}`]
     : here ? [yes('Show it'), inCat(it).replace(', in', 'In')]
     : [yes(`Mark for ${storeTxt(to)}`), 'Now: anywhere'];
-  const alt = pair ? [`${it.done ? 'Only' : 'Move to'} ${storeTxt(to)}`, `Not on ${storeTxt(it.stores.filter(x => !to.includes(x)), 'or')}`] : null;
-  const show = !it.done && !here ? '<button class="link" type="button" data-found="show">Show</button>' : '';
+  const alt = it.look && !here ? ['Keep looking', 'Leave it as it is'] : pair ? [`${it.done ? 'Only' : 'Move to'} ${storeTxt(to)}`, `Not on ${storeTxt(it.stores.filter(x => !to.includes(x)), 'or')}`] : null;
+  const show = !it.done && !it.look && !here ? '<button class="link" type="button" data-found="show">Show</button>' : '';
   const top = `<div class="found-t">${head}</div><div class="found-s">${line}</div>`;
   if (small) return `<div class="found"><div>${top}</div><div class="found-b"><button class="btn primary" type="button" data-found="go">${esc(go[0])}</button>` +
     (alt ? `<button class="btn" type="button" data-found="alt">${esc(alt[0])}</button>` : '') + show + (exact ? '' : '<button class="link" type="button" data-found="no">No, keep mine</button>') + '</div></div>';
@@ -945,7 +989,7 @@ const chosenCat = name => find.pick === null ? guessCat(name) || '' : cat(find.p
 
 function resRow(i, pq) {
   const act = i.done ? 'Add back' : covers(i, pq) ? 'Show' : 'Use this';
-  const lists = i.stores.length ? storeHTML(i.stores) + (i.done ? '' : i.stores.length > 1 ? ' lists' : ' list') + ' · ' : i.done ? '' : 'on your list · ';
+  const lists = i.look ? `keeping an eye out${i.stores.length ? ', maybe at ' + storeHTML(i.stores, 'or') : ''} · ` : i.stores.length ? storeHTML(i.stores) + (i.done ? '' : i.stores.length > 1 ? ' lists' : ' list') + ' · ' : i.done ? '' : 'on your list · ';
   return `<button class="res-row" data-res="${i.id}"><span class="rmain"><span class="rname">${hl(i.name, pq.name)}</span><span class="rmeta">${lists}${esc(i.done ? 'checked off ' + ago(i.doneAt) : cat(i.cat).name)}${i.once ? ' · one-off' : ''}</span></span><span class="ract">${act}</span></button>`;
 }
 function newItemHTML(pq, more) {
@@ -959,9 +1003,11 @@ function newItemHTML(pq, more) {
   if (cats.length) h += `<div class="pick-h"><b>Category</b><span>${sel ? (find.pick === null ? 'Guessed, tap to change' : '') : 'Pick one, or skip'}</span></div>
     <div class="pick" role="group" aria-label="Category">${cats.map(c => `<button class="chip${c.id === sel ? ' on' : ''}" data-pick="${c.id}" aria-pressed="${c.id === sel}">${esc(c.name)}</button>`).join('')}</div>`;
   const dest = sel ? `to ${cat(sel).name}` : 'without a category', to = storesFor(pq);
+  if (pq.look) return h + `<div class="foot"><div class="duo one">${bigBtn('data-add="look"', ['Keep an eye out for it', dest], true)}</div><p>${to.length ? `Maybe at ${esc(storeTxt(to, 'or'))}. ` : ''}It stays off your to-buy list until you find it.</p></div>`;
   return h + `<div class="foot"><div class="duo${pq.once ? ' one' : ''}">` +
     (pq.once ? bigBtn('data-add="once"', ['Add as one-off', dest], true) : bigBtn('data-add', ['Add', dest], true) + bigBtn('data-add="once"', ['Add as one-off', dest])) +
-    `</div><p>${to.length ? `For ${esc(storeTxt(to))}. ` : ''}One-offs go away when you check them off.</p></div>`;
+    `</div><p>${to.length ? `For ${esc(storeTxt(to))}. ` : ''}One-offs go away when you check them off.</p>
+    <button class="eye-row" type="button" data-add="look"><span aria-hidden="true">👀</span> Might not find it? Keep an eye out</button></div>`;
 }
 
 function renderResults() {
@@ -977,7 +1023,7 @@ function renderResults() {
     const t = addTarget();
     const ex = state.stores[0] ? '@' + key(state.stores[0].name) : '@store';
     const where = t.stores.length ? `New items here are marked <b>${esc(store(t.stores[0]).name)}</b>${t.once ? ' and one-off' : ''}. Add <b>@anywhere</b> to change that.`
-      : t.once ? 'New items here are one-offs.' : `Put <b>${esc(ex)}</b> at the end to mark where to buy it, or <b>@once</b> for a one-off.`;
+      : t.once ? 'New items here are one-offs.' : `Put <b>${esc(ex)}</b> at the end to mark where to buy it, <b>@once</b> for a one-off, or <b>@lookout</b> to keep an eye out.`;
     h += `<p class="res-tip">Type to find anything, including items you've checked off. Press Enter to add something new. ${where}</p>`;
   } else {
     const r = found(pq);
@@ -1012,18 +1058,18 @@ function useFromSearch(it, pq, only) {
 }
 function foundAct(act, it, pq) {
   if (act === 'no') { find.force = true; find.use = null; renderResults(); return; }
-  if (act === 'show' || (act === 'go' && !it.done && covers(it, pq))) return jumpTo(it.id);
+  if (act === 'show' || (act === 'alt' && it.look) || (act === 'go' && !it.done && covers(it, pq))) return jumpTo(it.id);
   useFromSearch(it, pq, act === 'alt');
 }
-function addItem(name, cid, pq, forceOnce) {
+function addItem(name, cid, pq, as) {
   const snap = snapshot();
   if (!cat(cid)) cid = ensureCat();
-  const {stores, once} = newWhere(pq, forceOnce), c = cat(cid);
-  insertAt({id: uid(), name, cat: cid, stores, once, done: false, doneAt: 0, addedAt: Date.now()}, cid, null);
-  ui.collapsed[cid] = false;
+  const {stores, once, look} = newWhere(pq, as), c = cat(cid);
+  insertAt({id: uid(), name, cat: cid, stores, once, look, lookNote: '', done: false, doneAt: 0, addedAt: Date.now()}, cid, null);
+  if (look) ui.lookOpen = true; else ui.collapsed[cid] = false;
   clearSearch();
   commit();
-  noteInSearch(`Added ${name}${isNoCat(c) ? ' without a category' : ` to ${c.name}`}${stores.length ? `, for ${storeTxt(stores)}` : ''}${once ? ', as a one-off' : ''}`, 'Undo', () => restore(snap));
+  noteInSearch(look ? `Keeping an eye out for ${name}${stores.length ? `, maybe at ${storeTxt(stores, 'or')}` : ''}` : `Added ${name}${isNoCat(c) ? ' without a category' : ` to ${c.name}`}${stores.length ? `, for ${storeTxt(stores)}` : ''}${once ? ', as a one-off' : ''}`, 'Undo', () => restore(snap));
 }
 function submitQuery() {
   const pq = parseQuery(q.value);
@@ -1045,6 +1091,7 @@ function jumpTo(id) {
   if (ui.view === 'tabs') ui.tab = it.cat;
   else ui.collapsed[it.cat] = false;
   if (it.done) ui.openDone[it.cat] = true;
+  if (it.look) ui.lookOpen = true;
   render();
   flashRow(id, true);
 }
@@ -1085,7 +1132,7 @@ resultsEl.addEventListener('click', e => {
   }
   if (!pq.name) return;
   if (b.dataset.found) { const r = found(pq); if (r.hit) foundAct(b.dataset.found, r.hit, pq); return; }
-  if (b.hasAttribute('data-add')) addItem(pq.name, chosenCat(pq.name), pq, b.dataset.add === 'once');
+  if (b.hasAttribute('data-add')) addItem(pq.name, chosenCat(pq.name), pq, b.dataset.add);
 });
 
 /* ---------- item + category actions ---------- */
@@ -1095,6 +1142,7 @@ function toggleCheck(id, row) {
   const to = !it.done;
   if (row) row.classList.add(to ? 'checking' : 'unchecking');
   setTimeout(() => {
+    if (to && it.look) return foundIt(it);
     if (to && it.once) {
       const snap = snapshot();
       state.items = state.items.filter(i => i.id !== id);
@@ -1104,6 +1152,22 @@ function toggleCheck(id, row) {
     }
     it.done = to; it.doneAt = to ? Date.now() : 0; commit();
   }, reduced || !row ? 0 : 200);
+}
+// Checking off a lookout item means you found it. It becomes a normal checked-off item, and you can save the store you're in as where it's sold.
+function foundIt(it) {
+  const snap = snapshot(), undo = () => restore(snap), here = store(ui.store);
+  if (it.once) state.items = state.items.filter(i => i.id !== it.id);
+  else { it.look = false; it.done = true; it.doneAt = Date.now(); }
+  commit();
+  if (it.once) return note(`Found ${it.name}! One-offs aren't kept.`, 'Undo', undo);
+  if (here && !(it.stores.length === 1 && it.stores[0] === here.id)) {
+    return note(`Found ${it.name}! Remember it's at ${here.name}?`, 'Remember', () => {
+      const x = item(it.id);
+      if (!x) return;
+      x.stores = [here.id]; commit(); note(`${x.name} is now marked ${here.name}`, 'Undo', undo);
+    });
+  }
+  note(`Found ${it.name}! It's now a regular item.`, 'Undo', undo);
 }
 /* Writing: one line is open at a time. {mode:'new', cat, after} adds items; {mode:'edit', id} edits a name. */
 function insertAt(it, cid, after) {
@@ -1116,17 +1180,17 @@ function insertAt(it, cid, after) {
 }
 // Adds one line as a new item. No category given (a list pasted into the box): it goes with the guess.
 function addFromLine(L, pq, done) {
-  const {stores, once} = newWhere(pq, false);
-  const it = {id: uid(), name: pq.name, cat: L.cat || guessCat(pq.name) || ensureCat(), stores, once, done: !!done, doneAt: done ? Date.now() : 0, addedAt: Date.now()};
+  const {stores, once, look} = newWhere(pq);
+  const it = {id: uid(), name: pq.name, cat: L.cat || guessCat(pq.name) || ensureCat(), stores, once, look: look && !done, lookNote: '', done: !!done, doneAt: done ? Date.now() : 0, addedAt: Date.now()};
   insertAt(it, it.cat, done ? null : L.after);
   return it;
 }
 // Uses an item you already have for the line. Checked off in this category: it reappears right where you wrote it.
 function reuseInLine(L, it, pq, only) {
-  const back = it.done, r = reuse(it, pq, only);
+  const back = it.done || it.look, r = reuse(it, pq, only);
   if (it.cat === L.cat) {
     if (back) { state.items.splice(state.items.indexOf(it), 1); insertAt(it, L.cat, L.after); }
-    if (visible(it)) L.after = it.id;
+    if (shownHere(it)) L.after = it.id;
   }
   return r;
 }
@@ -1169,10 +1233,10 @@ function lineFoundAct(act) {
   const {pq, hit} = lineFound();
   if (!hit) return;
   if (act === 'no') { ui.line.force = true; drawLineCard(); return; }
-  if (act === 'show' || (act === 'go' && !hit.done && covers(hit, pq))) { ui.line = null; jumpTo(hit.id); return; }
+  if (act === 'show' || (act === 'alt' && hit.look) || (act === 'go' && !hit.done && covers(hit, pq))) { ui.line = null; jumpTo(hit.id); return; }
   useInLine(hit, pq, act === 'alt');
 }
-function shownHere(it) { return visible(it); }
+function shownHere(it) { return !it.look && visible(it); }
 function whereName(it) { return it.once ? 'one-off' : it.stores.length ? it.stores.map(id => store(id).name).join(', ') : 'anywhere'; }
 function startLine(cid) {
   finishRename(true);
@@ -1198,7 +1262,7 @@ function leaveLine(L, pq) {
     return r.changed;
   }
   L.saved = addFromLine(L, pq).id;
-  if (hit) note(`Added ${pq.name}. You already have ${hit.name}${hit.done ? ', checked off' : ` on ${listTxt(hit.stores)}`}.`, 'Use that one', () => {
+  if (hit) note(`Added ${pq.name}. You already have ${hit.name}${hit.done ? ', checked off' : hit.look ? ' under Keep an eye out' : ` on ${listTxt(hit.stores)}`}.`, 'Use that one', () => {
     state = clean(JSON.parse(snap));
     const r = reuseInLine(L, item(hit.id), pq);
     commit(); note(r.msg);
@@ -1264,7 +1328,8 @@ function lineEnter() {
     tmp.innerHTML = itemHTML(it);
     row.before(tmp.firstElementChild);
     L.after = it.id;
-  } else note(`Added ${it.name} (${whereName(it)}). It's hidden in this view.`);
+  } else if (it.look) { ui.lookOpen = true; render(); note(`Keeping an eye out for ${it.name}`); return; }
+  else note(`Added ${it.name} (${whereName(it)}). It's hidden in this view.`);
   inp.value = '';
   drawLineCard();
   refreshCounts(row);
@@ -1292,7 +1357,7 @@ function pasteOne(L, row) {
   if (!pq.name) return null;
   const ex = state.items.find(i => norm(i.name) === norm(pq.name));
   if (!ex) return {it: addFromLine(L, pq, row.done)};
-  const back = ex.done, at = {...L};
+  const back = ex.done || ex.look, at = {...L};
   if (!row.done) { reuseInLine(at, ex, pq); if (back) L.after = at.after; }
   return {it: ex, existed: true};
 }
@@ -1408,7 +1473,18 @@ function switchTab(dir) {
 listEl.addEventListener('click', e => {
   const host = e.target.closest('[data-opts]');
   const hostItem = host && item(host.dataset.opts);
-  const ob = e.target.closest('[data-once]'), opt = e.target.closest('[data-sopt]'), mv = e.target.closest('[data-move]');
+  const ob = e.target.closest('[data-once]'), opt = e.target.closest('[data-sopt]'), mv = e.target.closest('[data-move]'), lk = e.target.closest('[data-look]');
+  if (hostItem && lk) {
+    const it = hostItem, to = lk.dataset.look === '1';
+    if (to === it.look) return;
+    it.look = to;
+    if (to) { it.done = false; it.doneAt = 0; ui.lookOpen = true; } else ui.collapsed[it.cat] = false;
+    commit();
+    note(to ? `Keeping an eye out for ${it.name}` : `${it.name} is back on your list`);
+    const el = listEl.querySelector(`.item[data-id="${it.id}"]`);
+    if (el) scrollToEl(el, true);
+    return;
+  }
   if (hostItem && (ob || opt)) {
     const it = hostItem;
     if (ob) it.once = ob.dataset.once === '1';
@@ -1445,6 +1521,7 @@ listEl.addEventListener('click', e => {
     case 'fold': ui.collapsed[cid] = !ui.collapsed[cid]; render(); break;
     case 'done': ui.openDone[cid] = !ui.openDone[cid]; render(); break;
     case 'add-cat': addCat(); break;
+    case 'look-fold': ui.lookOpen = !ui.lookOpen; render(); break;
     case 'tips-x': ui.hint = false; render(); break;
   }
 });
@@ -1454,12 +1531,24 @@ listEl.addEventListener('keydown', e => {
     if (e.key === 'Enter') { e.preventDefault(); lineEnter(); }
     else if (e.key === 'Escape') finishLine(true);
     else if (e.key === 'Backspace' && !t.value) { e.preventDefault(); lineBackspace(); }
+  } else if (t.hasAttribute('data-note')) {
+    if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); t.blur(); }
   } else if (t.classList.contains('cname-in')) {
     if (e.key === 'Enter') { e.preventDefault(); finishRename(true); }
     else if (e.key === 'Escape') finishRename(false);
   }
 });
 listEl.addEventListener('input', e => { if (e.target.id === 'line-in' && ui.line) { ui.line.force = false; drawLineCard(); } });
+// The lookout note saves as you type.
+listEl.addEventListener('input', e => {
+  if (!e.target.hasAttribute('data-note')) return;
+  const host = e.target.closest('[data-opts]'), it = host && item(host.dataset.opts);
+  if (!it) return;
+  it.lookNote = tidy(e.target.value);
+  persist();
+  const row = host.previousElementSibling;
+  if (row && row.dataset.id === it.id) row.outerHTML = rowHTML(it);
+});
 listEl.addEventListener('submit', e => { e.preventDefault(); if (e.target.matches('[data-lineform]')) lineEnter(); });
 listEl.addEventListener('paste', e => { if (e.target.id === 'line-in') pasteLines(e, false); });
 listEl.addEventListener('contextmenu', e => { if (e.target.closest('.item, .cat-h')) e.preventDefault(); });
@@ -1673,7 +1762,7 @@ window.addEventListener('click', e => {
     ui.opts = L.saved || null;
     render();
     const box = listEl.querySelector('.opts');
-    if (box) scrollToEl(box, false); else ui.opts = null;
+    if (box) { scrollToEl(box, false); scrollToEl(box.previousElementSibling, false); } else ui.opts = null;
     return;
   }
   if (ui.line && !t.closest('#line-in, .linecard')) finishLine(true);
@@ -1702,7 +1791,7 @@ function startItemDrag(row, x, y, pid) {
   const ph = document.createElement('div');
   ph.className = 'ph'; ph.style.height = r.height + 'px';
   row.after(ph); row.classList.add('src');
-  drag = {kind: 'item', id: it.id, ghost, ph, pid, oy: y - r.top, x, y, tab: null, store: null, foldCat: null, from: it.cat, snap: snapshot()};
+  drag = {kind: 'item', id: it.id, ghost, ph, pid, oy: y - r.top, x, y, tab: null, store: null, foldCat: null, lookFold: false, from: it.cat, look: it.look, snap: snapshot()};
   document.body.classList.add('dragging');
   buzz();
   moveDrag(x, y);
@@ -1739,7 +1828,7 @@ function moveDrag(x, y) {
 }
 function itemTarget(x, y) {
   const el = document.elementFromPoint(x, y);
-  clearDrop(); drag.tab = null; drag.store = null; drag.foldCat = null;
+  clearDrop(); drag.tab = null; drag.store = null; drag.foldCat = null; drag.lookFold = false;
   if (!el) return;
   const tab = el.closest('.tab[data-tab]');
   if (tab) { if (tab.dataset.tab !== 'all') { tab.classList.add('drop'); drag.tab = tab.dataset.tab; } return; }
@@ -1751,6 +1840,13 @@ function itemTarget(x, y) {
     const r = row.getBoundingClientRect();
     if (y < r.top + r.height / 2) { if (row.previousElementSibling !== drag.ph) row.before(drag.ph); }
     else if (row.nextElementSibling !== drag.ph) row.after(drag.ph);
+    return;
+  }
+  const lk = el.closest('.look');
+  if (lk) {
+    const z = lk.querySelector('[data-zone="look"]');
+    if (!z.hidden) { if (drag.ph.parentElement !== z) z.append(drag.ph); }
+    else { lk.classList.add('drop'); drag.lookFold = true; }
     return;
   }
   const sec = el.closest('.cat');
@@ -1806,9 +1902,15 @@ function dropItem() {
     it.stores = [drag.store];
     return true;
   }
+  const z0 = drag.ph.parentElement;
+  if (drag.lookFold || (!drag.tab && !drag.foldCat && z0 && z0.dataset.zone === 'look')) {
+    if (it.look) return false;
+    it.look = true; it.done = false; it.doneAt = 0;
+    return true;
+  }
   if (drag.tab) {
     cid = drag.tab; done = false;
-    const first = state.items.find(i => i.cat === cid && !i.done && i.id !== it.id && visible(i));
+    const first = state.items.find(i => i.cat === cid && toBuy(i) && i.id !== it.id && visible(i));
     beforeId = first ? first.id : null;
   } else if (drag.foldCat) {
     cid = drag.foldCat; done = false;
@@ -1821,7 +1923,7 @@ function dropItem() {
   }
   const arr = state.items;
   arr.splice(arr.indexOf(it), 1);
-  it.cat = cid;
+  it.cat = cid; it.look = false;
   if (done !== it.done) { it.done = done; it.doneAt = done ? Date.now() : 0; }
   let idx = -1;
   if (!done && beforeId) idx = arr.findIndex(i => i.id === beforeId);
@@ -1862,9 +1964,11 @@ function endDrag() {
   let ok = false, moved = null;
   if (d.kind === 'item') {
     ok = dropItem();
-    if (ok && d.tab && d.tab !== d.from) moved = `Moved ${item(d.id).name} to ${cat(d.tab).name}`;
-    if (ok && d.foldCat && d.foldCat !== d.from) moved = `Moved ${item(d.id).name} to ${cat(d.foldCat).name}`;
-    if (ok && d.store) moved = `${item(d.id).name} is now marked ${store(d.store).name} only`;
+    const x = item(d.id);
+    if (ok && x.look !== d.look) moved = x.look ? `Keeping an eye out for ${x.name}` : `${x.name} is ${x.done ? 'checked off' : 'back on your list'}${inCat(x)}`;
+    else if (ok && d.tab && d.tab !== d.from) moved = `Moved ${item(d.id).name} to ${cat(d.tab).name}`;
+    else if (ok && d.foldCat && d.foldCat !== d.from) moved = `Moved ${item(d.id).name} to ${cat(d.foldCat).name}`;
+    else if (ok && d.store) moved = `${item(d.id).name} is now marked ${store(d.store).name} only`;
   } else ok = dropCat();
   d.ghost.remove(); d.ph.remove(); clearDrop();
   listEl.classList.remove('sorting');

@@ -1,4 +1,4 @@
-# Aisle: grocery list design (v0.6)
+# Aisle: grocery list design (v0.7)
 
 Working name. A compact, Keep-style list built around three fixes:
 
@@ -14,6 +14,7 @@ Clickable prototype: `prototype/aisle.html` (published as a private Claude artif
 |---|---|
 | **Item** | Free text ("Eggs, 24 pack"). Belongs to one category. Either *on the list* or *checked off*. Never "used up": checked-off items wait in their category until you need them again. |
 | **One-off item** | Something you'll buy once ("Birthday candles"). Removed when you check it off (with Undo), so it never clutters your history or search. |
+| **Lookout item** | Something you're hunting for and might not find ("Calabrian chili paste"). Lives in a folded **👀 Keep an eye out** section at the bottom, not in the to-buy counts. Its stores mean *maybe at*: a store view only shows lookout items that might be there (or could be anywhere). Optional note ("only if under $8"). Check it off when you find it; inside a store view the app offers to remember that store. |
 | **Category** | Your own groups, in your own order. Drag to reorder. Rename by tapping the name. Items added without one wait in **No category** at the top of the list, which only shows while it holds something. |
 | **Store** | A tag on an item. No tag = **Anywhere** (bananas). One or more tags = only those stores (paper towels → Costco). |
 | **Store view** | Tap a store chip: that store's items **plus** anywhere items. Switch on "Hide items I can buy anywhere" to get a dedicated Costco-only list. |
@@ -52,7 +53,8 @@ Clickable prototype: `prototype/aisle.html` (published as a private Claude artif
 | Add items | Tap **+ Add item** under a category and type. Enter = next line |
 | Rename an item | Tap its name and type, like editing a note. Enter = new line below it |
 | Erase an item while writing | Clear its text and press Backspace once more (Undo available) |
-| Choose stores, make it a one-off, move it, delete | The item's **⋮** button |
+| Choose stores, make it a one-off or a lookout item, move it, delete | The item's **⋮** button, also on the line you're writing |
+| Start or stop keeping an eye out | Drag an item into or out of **👀 Keep an eye out** |
 | Reorder categories | Drag a category's ⠿ (everything folds to headers while you drag). On All this sets the main order |
 | Set a store's aisle order | Select the store, then drag categories. Undo it from the store's pencil → "Use main order" |
 | Rename / delete category | Tap its name |
@@ -78,10 +80,11 @@ One box does both jobs:
 - **Typing something new:** the category comes first, then how to add it.
   1. **Category chips**, with the likely one already filled in. The guess comes from the name, never from the last category you used. No guess means nothing is selected: pick one, or skip it.
   2. **Add** (also Enter) and **Add as one-off**, side by side. Both say where the item will go ("to Household").
+  3. Below them, quieter: **Might not find it? Keep an eye out**. It uses the same category.
 - **Typing something you have:** says so, and on which list. See the next section.
 - **Similar items** ("milk" when you have "Oat milk") are listed above the categories with their store. They never change what Add does.
 - **What you type stays** until you add it, pick something or clear it. The category chips stand in for the tabs while you type, and switching stores keeps the text.
-- **Shortcuts while typing:** `@costco` marks a store, `@anywhere` clears stores, `@once` makes a one-off.
+- **Shortcuts while typing:** `@costco` marks a store, `@anywhere` clears stores, `@once` makes a one-off, `@lookout` keeps an eye out.
 - The keyboard stays open, so you can add five things in a row. Pasting a multi-line list here works too; each line gets its own guessed category.
 
 ## Already on a list
@@ -93,6 +96,7 @@ Checked while you type, across all stores, in the box and in the list. It runs o
 | The same item (also a plural, another word order or pack size) | "Already on your **Costco** list" | see the choices below |
 | A likely typo | "Did you mean Chicken thighs? On your **Costco** list" | the same, or keep what you typed |
 | Something you checked off | "You've bought this before" | Add it back |
+| A lookout item | "You're keeping an eye out for this, maybe at **Aldi**" | Put on list (also Enter), or keep looking |
 
 - **On another store's list:** two equal choices. **Put on both** (also Enter) keeps it on Costco and adds Aldi; checking it off once clears both. **Move to Aldi** takes it off Costco. For checked-off items the second one is **Only Aldi**.
 - **On the list you're looking at:** Show it.
@@ -127,4 +131,4 @@ Prices, quantity fields (type "x2" in the name), sharing between people, multipl
 
 1. Next step: go straight to the native Android app, or first make this an installable web app on your phone?
 
-Settled: tabs are categories only and always visible, stores stay as chips (v0.4); items added in a store view are marked for that store (v0.2); adding works like writing, and item options live behind ⋮ (v0.3). Other input styles can be trialed later.
+Settled: lookout items in a folded section, stores meaning "maybe at" (v0.4); tabs are categories only and always visible, stores stay as chips (v0.4); items added in a store view are marked for that store (v0.2); adding works like writing, and item options live behind ⋮ (v0.3). Other input styles can be trialed later.
