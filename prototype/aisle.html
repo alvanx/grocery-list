@@ -99,7 +99,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stage{position:relative;flex:1;min-height:0}
 #list{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding-bottom:110px;user-select:none;-webkit-user-select:none}
 #list input{user-select:text;-webkit-user-select:text}
-#results{position:absolute;inset:0;z-index:5;overflow-y:auto;overscroll-behavior:contain;padding-block:4px 40px;background:var(--bg)}
+#results{position:absolute;inset:0;z-index:5;overflow-y:auto;overscroll-behavior:contain;padding-block:4px 0;background:var(--bg)}
 
 #cats{display:flex;flex-direction:column;gap:4px;padding-top:2px}
 .cat-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:2px;min-height:46px;background:var(--bg)}
@@ -172,6 +172,8 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .empty-h{margin:0 0 6px;font:700 18px var(--f-head);color:var(--ink)}
 .empty p{margin:0 auto 14px;max-width:34ch}
 
+.typing #tabrow,.typing #storebar{display:none}
+.typing #top{padding-bottom:10px}
 .res-h{padding:14px 6px 6px;font:700 11.5px/1 var(--f-ui);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .res-row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 8px;border:0;border-radius:12px;background:none;color:var(--ink);text-align:left;font:15px var(--f-ui)}
 .res-row:active{background:var(--surface)}
@@ -179,16 +181,39 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .rname{overflow-wrap:anywhere}
 .rmeta{font-size:12.5px;color:var(--muted)}
 .ract{flex:none;font:700 13px var(--f-ui);color:var(--accent)}
-.rdot{flex:none;display:grid;place-items:center;width:20px;height:20px;border:2px solid var(--muted);border-radius:6px;color:var(--surface)}
-.rdot.d{background:var(--faint);border-color:var(--faint)}
-.plus{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--accent);color:var(--accent-ink)}
-.plus.alt{background:none;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
-kbd{flex:none;font:11px var(--f-ui);color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:2px 5px}
-@media (pointer:coarse){kbd{display:none}}
 .recent{display:flex;flex-wrap:wrap;gap:6px;padding:0 4px}
-.catpick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:2px 8px 4px 40px}
-.catpick>span{font-size:12.5px;color:var(--muted);margin-right:2px}
-.res-tip{margin:16px 8px 0;max-width:46ch;color:var(--muted);font-size:13.5px;line-height:1.45}
+.similar{border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.similar .res-row{border-radius:0;padding-inline:12px}
+.more-row{width:100%;height:44px;border:0;background:none;color:var(--accent);font:700 14px var(--f-ui)}
+.st{white-space:nowrap;font-weight:700;color:var(--c)}
+.st .dot{display:inline-block;width:.5em;height:.5em;margin-right:.28em;border-radius:50%;background:var(--c);vertical-align:.1em}
+.pick-h{display:flex;justify-content:space-between;gap:8px;padding:14px 4px 8px;font-size:13.5px}
+.pick-h span{color:var(--muted)}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick .chip{height:44px;padding:0 14px;font-size:14px}
+.foot{position:sticky;bottom:0;padding:14px 0 12px;background:var(--bg)}
+.foot p{margin:8px 4px 0;color:var(--muted);font-size:13.5px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.duo.one{grid-template-columns:minmax(0,1fr)}
+.big{display:flex;align-items:center;gap:8px;min-height:62px;padding:8px 12px;border:2px solid var(--accent);border-radius:14px;background:var(--accent);color:var(--accent-ink);text-align:left;font:13.5px/1.3 var(--f-ui)}
+.big>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.big b{display:block;font-size:16px}
+.big svg{flex:none;opacity:.85}
+.big.alt{background:var(--surface);color:var(--accent)}
+.found{display:flex;flex-direction:column;gap:14px;margin-top:10px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.found-h{display:flex;align-items:center;gap:8px}
+.found-h>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.found-t{font:700 19px/1.25 var(--f-head)}
+.found-s{margin-top:2px;color:var(--muted)}
+.found .btn{height:44px;border-radius:12px;font-size:14.5px}
+.found>.btn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.linecard{padding:6px 0 8px 8px}
+.linecard .found{gap:10px;margin:0;padding:12px 14px}
+.linecard .found-t{font:700 16px/1.3 var(--f-ui)}
+.linecard .found-s{font-size:13.5px}
+.found-b{display:flex;flex-wrap:wrap;gap:8px}
+.found-b .link{height:44px}
+.res-tip{margin:16px 8px 40px;max-width:46ch;color:var(--muted);font-size:13.5px;line-height:1.45}
 .res-flash{display:flex;align-items:center;gap:8px;margin:6px 0 2px;padding:8px 8px 8px 12px;border-radius:12px;background:var(--accent-soft);font-size:14px}
 .res-flash svg{flex:none;color:var(--accent)}
 .res-flash span{flex:1;min-width:0}
@@ -255,10 +280,12 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 const LS = 'aisle.state.v1', LSUI = 'aisle.ui.v1';
 const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = id => document.getElementById(id);
-const topEl = $('top'), listEl = $('list'), resultsEl = $('results'), storesEl = $('stores'), storebarEl = $('storebar'),
+const appEl = $('app'), listEl = $('list'), resultsEl = $('results'), storesEl = $('stores'), storebarEl = $('storebar'),
       tabsEl = $('tabs'), tabrowEl = $('tabrow'), q = $('q'), qclear = $('qclear'), menuEl = $('menu'), snackEl = $('snack'),
       menuBtn = $('menuBtn');
 
+const NOCAT = 'No category';
+const isNoCat = c => c.name === NOCAT || c.name === 'Unsorted';
 const uid = () => Math.random().toString(36).slice(2, 10);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\s+/g, ' ').trim();
@@ -271,6 +298,7 @@ const I = {
   dots: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><circle cx="12" cy="5.5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.5" r="1.8"/></g></svg>',
   chev: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   plus: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  enter: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6a3 3 0 0 1-3 3H5M9 10l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   pencil: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
   trash: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   ok: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -324,14 +352,14 @@ function clean(s) {
   return {v: 1, savedAt: +s.savedAt || 0, sample: !!s.sample, stores, cats, items};
 }
 
-const UI0 = {view: 'list', store: 'all', only: false, tab: null, collapsed: {}, openDone: {}, lastCat: null, hint: true};
+const UI0 = {view: 'list', store: 'all', only: false, tab: null, collapsed: {}, openDone: {}, hint: true};
 function loadState() { try { const r = localStorage.getItem(LS); if (r) return clean(JSON.parse(r)); } catch (e) {} return null; }
 function loadUI() { try { const r = localStorage.getItem(LSUI); if (r) return Object.assign({}, UI0, JSON.parse(r)); } catch (e) {} return Object.assign({}, UI0); }
 function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(state)); } catch (e) {} }
 function saveUI() {
   try {
-    const {view, store, only, tab, collapsed, openDone, lastCat, hint} = ui;
-    localStorage.setItem(LSUI, JSON.stringify({view, store, only, tab, collapsed, openDone, lastCat, hint}));
+    const {view, store, only, tab, collapsed, openDone, hint} = ui;
+    localStorage.setItem(LSUI, JSON.stringify({view, store, only, tab, collapsed, openDone, hint}));
   } catch (e) {}
 }
 
@@ -354,11 +382,11 @@ function orderedCats() {
   const s = ui.store !== 'all' && store(ui.store);
   if (!s || !s.order) return state.cats;
   const pos = new Map(s.order.map((id, k) => [id, k]));
-  const rank = c => pos.has(c.id) ? pos.get(c.id) : s.order.length + state.cats.indexOf(c);
+  const rank = c => pos.has(c.id) ? pos.get(c.id) : isNoCat(c) ? -1 : s.order.length + state.cats.indexOf(c);
   return state.cats.slice().sort((a, b) => rank(a) - rank(b));
 }
 function visibleCats() {
-  return orderedCats().filter(c => ui.store === 'all' || ui.renaming === c.id || state.items.some(i => i.cat === c.id && visible(i)));
+  return orderedCats().filter(c => (ui.store === 'all' && !isNoCat(c)) || ui.renaming === c.id || (ui.line && ui.line.cat === c.id) || state.items.some(i => i.cat === c.id && visible(i)));
 }
 function sortStores(ids) { const set = new Set(ids); return state.stores.map(s => s.id).filter(id => set.has(id)); }
 
@@ -631,11 +659,6 @@ function ago(t) {
   if (d < 60) return Math.round(d / 7) + ' weeks ago';
   return Math.round(d / 30) + ' months ago';
 }
-function defaultCat() {
-  if (ui.view === 'tabs' && cat(ui.tab)) return ui.tab;
-  if (cat(ui.lastCat)) return ui.lastCat;
-  return state.cats[0] ? state.cats[0].id : null;
-}
 // Where a new item is bought: the store you're viewing, otherwise anywhere.
 function addTarget() {
   return {stores: ui.store !== 'all' ? [ui.store] : [], once: false};
@@ -645,22 +668,197 @@ function newWhere(pq, forceOnce) {
   return {stores: pq.any ? [] : pq.tags.length ? sortStores(pq.tags) : t.stores, once: !!(forceOnce || pq.once || t.once)};
 }
 function ensureCat() {
-  let c = state.cats.find(x => x.name === 'Unsorted');
-  if (!c) { c = {id: uid(), name: 'Unsorted'}; state.cats.unshift(c); }
+  let c = state.cats.find(isNoCat);
+  if (!c) { c = {id: uid(), name: NOCAT}; state.cats.unshift(c); }
   return c.id;
 }
 
-function resRow(i, query) {
-  const c = cat(i.cat);
-  const ss = i.stores.map(s => (store(s) || {}).name).filter(Boolean);
-  const meta = [c ? c.name : '', ss.length ? ss.join(', ') : 'Anywhere'].concat(i.once ? ['one-off'] : [], [i.done ? 'checked off ' + ago(i.doneAt) : 'on your list']);
-  return `<button class="res-row" data-res="${i.id}"><span class="rdot${i.done ? ' d' : ''}">${i.done ? I.tick : ''}</span><span class="rmain"><span class="rname">${hl(i.name, query)}</span><span class="rmeta">${esc(meta.join(' · '))}</span></span><span class="ract">${i.done ? 'Add back' : 'Show'}</span></button>`;
+/* Is it already on file? Compares names on the phone, no AI: the same item (plural, word order, pack size), a likely typo, or a similar one. */
+const SIZE = new Set('pk roll rolls gallon gallons dozen pack ct count lb lbs oz g kg ml l bag bags box boxes can cans jar jars bottle bottles x'.split(' '));
+const SKIP = new Set('a an the of for with and fresh organic large small'.split(' '));
+const stem = w => w.length > 4 && w.endsWith('ies') ? w.slice(0, -3) + 'y' : w.length > 4 && /(oes|shes|ches|xes|sses)$/.test(w) ? w.slice(0, -2) : w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w;
+// "Eggs, 24 pack" becomes egg. A size word only goes after a number or before "of", so "trash bag" keeps "bag".
+function toks(name) {
+  const t = norm(name).replace(/\(.*?\)/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/(\d)([a-z])/g, '$1 $2').split(/\s+/).filter(Boolean);
+  const num = w => /^\d+$/.test(w || '');
+  return t.filter((w, i) => !num(w) && !SKIP.has(w) && !(SIZE.has(w) && (num(t[i - 1]) || t[i + 1] === 'of' || (SIZE.has(t[i - 1]) && num(t[i - 2]))))).map(stem);
+}
+// How many slips (wrong, missing, extra or swapped letters) separate two words.
+function slips(a, b) {
+  const d = [];
+  for (let i = 0; i <= a.length; i++) {
+    d[i] = [i];
+    for (let j = 1; j <= b.length; j++) {
+      d[i][j] = !i ? j : Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1),
+        i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1] ? d[i - 2][j - 2] + 1 : Infinity);
+    }
+  }
+  return d[a.length][b.length];
+}
+// Typical places for common groceries. Also the list of real words, so "beet" is never taken for a typo of "beef".
+const KIND = {
+  Produce: 'apple banana orange lemon lime grape berry strawberry blueberry raspberry avocado tomato potato onion scallion garlic ginger carrot celery cucumber lettuce spinach kale arugula salad broccoli cauliflower zucchini squash pumpkin pepper mushroom corn cabbage asparagus pear peach plum mango pineapple melon watermelon kiwi cherry herb cilantro parsley basil mint dill thyme rosemary eggplant radish beet leek shallot jalapeno',
+  Bakery: 'bread loaf sourdough baguette bagel bun roll tortilla pita naan croissant muffin cake donut wrap brioche',
+  Dairy: 'milk egg yogurt cheese cheddar mozzarella parmesan feta butter cream kefir tofu hummus',
+  Meat: 'meat beef chicken turkey pork ham bacon sausage salami steak salmon fish shrimp tuna deli thigh fillet',
+  Frozen: 'popsicle pizza sorbet gelato',
+  Pantry: 'rice pasta spaghetti noodle macaroni flour sugar salt oil vinegar spice cinnamon cumin paprika oregano honey syrup jam jelly oat oatmeal cereal granola quinoa lentil chickpea bean soup broth stock sauce ketchup mustard mayo mayonnaise salsa cocoa vanilla yeast saffron can',
+  Drinks: 'coffee tea water juice soda',
+  Snacks: 'chip cracker pretzel popcorn cookie chocolate candy nut almond cashew walnut pistachio peanut jerky gum',
+  Household: 'soap detergent pod sponge bleach cleaner foil napkin tissue bag battery bulb shampoo conditioner toothpaste toothbrush deodorant lotion razor wipe parchment ziploc candle filter floss'
+};
+const PHRASE = {
+  Frozen: 'frozen,ice cream', Bakery: 'birthday candle,hot dog bun', Meat: 'hot dog', Dairy: 'sour cream,cream cheese,orange juice', Produce: 'green bean,bell pepper',
+  Pantry: 'peanut butter,almond butter,coconut milk,chicken broth,black bean,tomato sauce,tomato paste,canned,black pepper', Drinks: 'coffee bean',
+  Snacks: 'tortilla chip,potato chip,rice cake,granola bar,trail mix', Household: 'paper towel,toilet paper,dish soap,trash bag'
+};
+const MORE_WORDS = 'paste soba taro taco perch cork clamp vine cod haddock trout tilapia bass ramen udon miso kimchi rye spelt lard suet broccolini rapini date fig guava papaya lychee chop rib lamb veal duck crab lobster clam oyster sardine anchovy wine beer cider rum gin vodka seltzer tonic batter dough crust pastry pie tart scone pudding custard pesto curry chili chile tahini relish pickle olive caper raisin prune cranberry pecan hazelnut seed bran wheat barley couscous grits polenta malt molasses agave stevia sage chive endive fennel okra yam turnip parsnip pea lima pinto bead bowl plate cup fork spoon knife straw twine tape glue mop broom brush comb diaper tampon swab cotton mask balloon ribbon card box jar lid pan pot rack whole white dark light sweet sour hot cold red black brown green blue yellow ground boneless skinless smoked salted unsalted plain';
+const WORD_KIND = new Map(), REAL = new Set(MORE_WORDS.split(' '));
+for (const k in KIND) for (const w of KIND[k].split(' ')) { WORD_KIND.set(w, k); REAL.add(w); }
+// How each kind finds your own category, whatever you called it. First match wins.
+const FRIDGE = /refrig|fridge|chill|cold/i;
+const KIND_CAT = {
+  Produce: [/produce|fruit|veg/i], Bakery: [/bak|bread/i], Dairy: [/dairy|egg|milk/i, FRIDGE], Meat: [/meat|fish|butcher/i, FRIDGE], Frozen: [/froz|freez/i],
+  Pantry: [/pantry|cupboard|dry good|staple/i], Drinks: [/drink|beverage/i, /pantry|cupboard|dry good|staple/i], Snacks: [/snack|sweets|candy/i], Household: [/house|clean/i]
+};
+function kindCat(k) {
+  for (const re of KIND_CAT[k] || []) { const c = state.cats.find(x => re.test(x.name)); if (c) return c.id; }
+  return null;
+}
+// The category a name most likely belongs in, or null. Known groceries first, then what you filed similar names under.
+function guessCat(name) {
+  const t = norm(name).replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).map(stem), all = ` ${t.join(' ')} `;
+  for (const k in PHRASE) if (PHRASE[k].split(',').some(p => all.includes(` ${p} `))) { const c = kindCat(k); if (c) return c; }
+  const filed = w => {
+    const m = state.items.filter(i => toks(i.name.replace(/,.*/, '')).pop() === w && !isNoCat(cat(i.cat)));
+    return m.length && m.every(i => i.cat === m[0].cat) ? m[0].cat : null;
+  };
+  for (const w of t.reverse()) { const c = kindCat(WORD_KIND.get(w)) || filed(w); if (c) return c; }
+  return null;
+}
+const isTypo = (a, b) => {   // was a meant to be b?
+  if (a === b || REAL.has(a)) return false;
+  const n = slips(a, b), swap = n === 1 && a.length > 2 && [...a].sort().join('') === [...b].sort().join('');
+  return swap || (Math.min(a.length, b.length) >= 4 && n <= (Math.max(a.length, b.length) >= 8 ? 2 : 1));
+};
+// 4 = same name, above 3.5 = same item, 3 = likely typo, 1 to 2 = shares its words, 0 = different.
+function likeness(typed, name) {
+  if (norm(typed) === norm(name)) return 4;
+  const A = toks(typed), B = toks(name);
+  if (!A.length || !B.length) return 0;
+  if (A.slice().sort().join(' ') === B.slice().sort().join(' ')) return 3.9;
+  const a = A.join(''), b = B.join('');
+  if (a === b) return 3.8;
+  const same = (x, y) => x === y || isTypo(x, y);
+  if (A.length === B.length && A.every((w, i) => same(w, B[i]))) return 3;
+  if (A.length !== B.length && Math.min(a.length, b.length) >= 8 && slips(a, b) <= 1 && !A.every(w => REAL.has(w))) return 3;
+  const [S, L] = A.length <= B.length ? [A, B] : [B, A], used = new Set();
+  for (const w of S) {
+    const free = L.map((x, i) => i).filter(i => !used.has(i));
+    let i = free.find(k => L[k] === w);
+    if (i === undefined) i = free.find(k => S === A ? isTypo(w, L[k]) : isTypo(L[k], w));
+    if (i === undefined) return 0;
+    used.add(i);
+  }
+  if (S.length === 1 && !used.has(L.length - 1)) return 0;      // "Butter" and "Butter lettuce" are different things
+  return 1 + S.length / L.length;
+}
+// {hit}: the item this almost certainly is ('same' or 'typo'). {more}: similar ones, best first.
+function lookUp(pq) {
+  const qn = norm(pq.name);
+  const r = state.items.map(i => {
+    const l = likeness(qn, i.name);
+    return {i, l, s: score(norm(i.name), qn), t: l > 3.5 ? 2 : l >= 3 && qn.length > 3 ? 1 : 0, off: i.done ? 1 : 0, away: covers(i, pq) ? 0 : 1};
+  }).filter(x => x.l || x.s).sort((a, b) => b.t - a.t || (a.t ? a.off - b.off || a.away - b.away : 0) ||
+    b.l - a.l || b.s - a.s || a.off - b.off || a.away - b.away || a.i.name.localeCompare(b.i.name));
+  if (r.length && r[0].t) return {kind: r[0].t === 2 ? 'same' : 'typo', hit: r[0].i, more: []};
+  return {kind: 'similar', hit: null, more: r.map(x => x.i)};
+}
+
+/* ---------- already on a list ---------- */
+const storesFor = pq => newWhere(pq, false).stores;
+// Is the item already on the list you're adding to? An "anywhere" item is on every list, unless you typed a store.
+function covers(it, pq) {
+  const to = storesFor(pq);
+  return !to.length || (it.stores.length ? to.every(s => it.stores.includes(s)) : !pq.tags.length);
+}
+const joined = (a, last) => a.map((x, k) => (k ? (k === a.length - 1 ? ` ${last || 'and'} ` : ', ') : '') + x).join('');
+const storeTxt = (ids, last) => joined(ids.map(id => store(id).name), last);
+const storeHTML = ids => joined(ids.map(id => `<span class="st" style="--c:var(--st${store(id).color})"><i class="dot"></i>${esc(store(id).name)}</span>`));
+const listTxt = ids => ids.length ? `your ${storeTxt(ids)} list${ids.length > 1 ? 's' : ''}` : 'your list';
+const inCat = it => { const c = cat(it.cat); return !c || isNoCat(c) ? '' : `, in ${c.name}`; };
+
+// Uses an item you already have instead of adding another: puts it on the list you're adding to, or with "only", moves it there.
+function reuse(it, pq, only) {
+  const to = storesFor(pq), was = it.stores, back = it.done, here = covers(it, pq);
+  if (!here) it.stores = sortStores(only ? to : was.concat(to));
+  it.done = false; it.doneAt = 0;
+  const msg = only && !here ? (back ? `${it.name} is back, on ${listTxt(to)} only` : `${it.name} moved from ${storeTxt(was)} to ${storeTxt(to)}`)
+    : `${it.name} is ${back ? 'back' : here ? 'already' : 'now'} on ${listTxt(it.stores)}${inCat(it)}`;
+  return {msg, changed: back || !here};
+}
+// The "Already on your Costco list" card. Same words in the search box and in the list; the list's version is smaller.
+function foundHTML(it, kind, pq, small) {
+  const to = storesFor(pq), here = covers(it, pq), all = here ? it.stores : sortStores(it.stores.concat(to));
+  const typo = kind === 'typo', pair = !here && it.stores.length > 0, exact = norm(pq.name) === norm(it.name);
+  const lists = it.stores.length ? `on your ${storeHTML(it.stores)} list${it.stores.length > 1 ? 's' : ''}` : 'on your list';
+  const head = typo ? `Did you mean ${esc(it.name)}?` : it.done ? "You've bought this before" : `Already ${lists}`;
+  const from = it.stores.length ? storeHTML(it.stores) : '';
+  const line = typo ? (it.done ? `Checked off ${ago(it.doneAt)}${from && ', from ' + from}` : lists[0].toUpperCase() + lists.slice(1)) + esc(inCat(it))
+    : it.done ? `${esc(it.name)}, checked off ${ago(it.doneAt)}${from && ' · ' + from}` : esc(it.name + inCat(it));
+  const yes = t => typo ? 'Yes, ' + t[0].toLowerCase() + t.slice(1) : t;
+  const go = pair ? [all.length > 2 ? `Put on all ${all.length}` : 'Put on both', storeTxt(all)]
+    : it.done ? [yes('Add it back'), `To ${listTxt(all)}${inCat(it)}`]
+    : here ? [yes('Show it'), inCat(it).replace(', in', 'In')]
+    : [yes(`Mark for ${storeTxt(to)}`), 'Now: anywhere'];
+  const alt = pair ? [`${it.done ? 'Only' : 'Move to'} ${storeTxt(to)}`, `Not on ${storeTxt(it.stores.filter(x => !to.includes(x)), 'or')}`] : null;
+  const show = !it.done && !here ? '<button class="link" type="button" data-found="show">Show</button>' : '';
+  const top = `<div class="found-t">${head}</div><div class="found-s">${line}</div>`;
+  if (small) return `<div class="found"><div>${top}</div><div class="found-b"><button class="btn primary" type="button" data-found="go">${esc(go[0])}</button>` +
+    (alt ? `<button class="btn" type="button" data-found="alt">${esc(alt[0])}</button>` : '') + show + (exact ? '' : '<button class="link" type="button" data-found="no">No, keep mine</button>') + '</div></div>';
+  return `<div class="found"><div class="found-h"><div>${top}</div>${show}</div>
+    <div class="duo${alt ? '' : ' one'}">${bigBtn('data-found="go"', go, true)}${alt ? bigBtn('data-found="alt"', alt) : ''}</div>
+    <button class="btn" type="button" data-found="no">${exact ? 'Add a second one' : `No, add “${esc(pq.name)}”`}</button></div>`;
+}
+function bigBtn(attr, txt, main) {
+  return `<button class="big${main ? '' : ' alt'}" type="button" ${attr}><span><b>${esc(txt[0])}</b>${esc(txt[1])}</span>${main ? I.enter : ''}</button>`;
+}
+
+/* What you've chosen for the text in the box. pick: a category id, '' for none, null to go with the guess. use: a similar item you tapped. */
+const FIND0 = {pick: null, use: null, force: false, more: false};
+let find = {...FIND0};
+function found(pq) {
+  if (item(find.use)) return {kind: 'pick', hit: item(find.use), more: []};
+  return find.force ? {kind: 'none', hit: null, more: []} : lookUp(pq);
+}
+const chosenCat = name => find.pick === null ? guessCat(name) || '' : cat(find.pick) ? find.pick : '';
+
+function resRow(i, pq) {
+  const act = i.done ? 'Add back' : covers(i, pq) ? 'Show' : 'Use this';
+  const lists = i.stores.length ? storeHTML(i.stores) + (i.done ? '' : i.stores.length > 1 ? ' lists' : ' list') + ' · ' : i.done ? '' : 'on your list · ';
+  return `<button class="res-row" data-res="${i.id}"><span class="rmain"><span class="rname">${hl(i.name, pq.name)}</span><span class="rmeta">${lists}${esc(i.done ? 'checked off ' + ago(i.doneAt) : cat(i.cat).name)}${i.once ? ' · one-off' : ''}</span></span><span class="ract">${act}</span></button>`;
+}
+function newItemHTML(pq, more) {
+  let h = '';
+  if (more.length) {
+    const n = find.more ? 12 : 3, rest = Math.min(more.length, 12) - n;
+    h += `<div class="res-h">Similar on your lists</div><div class="similar">${more.slice(0, n).map(i => resRow(i, pq)).join('')}` +
+      (rest > 0 ? `<button class="more-row" data-more>Show ${rest} more</button>` : '') + '</div>';
+  }
+  const sel = chosenCat(pq.name), cats = state.cats.filter(c => !isNoCat(c));
+  if (cats.length) h += `<div class="pick-h"><b>Category</b><span>${sel ? (find.pick === null ? 'Guessed, tap to change' : '') : 'Pick one, or skip'}</span></div>
+    <div class="pick" role="group" aria-label="Category">${cats.map(c => `<button class="chip${c.id === sel ? ' on' : ''}" data-pick="${c.id}" aria-pressed="${c.id === sel}">${esc(c.name)}</button>`).join('')}</div>`;
+  const dest = sel ? `to ${cat(sel).name}` : 'without a category', to = storesFor(pq);
+  return h + `<div class="foot"><div class="duo${pq.once ? ' one' : ''}">` +
+    (pq.once ? bigBtn('data-add="once"', ['Add as one-off', dest], true) : bigBtn('data-add', ['Add', dest], true) + bigBtn('data-add="once"', ['Add as one-off', dest])) +
+    `</div><p>${to.length ? `For ${esc(storeTxt(to))}. ` : ''}One-offs go away when you check them off.</p></div>`;
 }
 
 function renderResults() {
   const raw = q.value;
   qclear.hidden = !raw;
   const pq = parseQuery(raw), name = pq.name;
+  appEl.classList.toggle('typing', !!name);   // the category picker stands in for the tabs while you type
   let h = '';
   if (flash) h += `<div class="res-flash" role="status">${I.ok}<span>${esc(flash.msg)}</span>${flash.action ? `<button class="link" data-flash>${esc(flash.action)}</button>` : ''}</div>`;
   if (!name) {
@@ -672,19 +870,8 @@ function renderResults() {
       : t.once ? 'New items here are one-offs.' : `Put <b>${esc(ex)}</b> at the end to mark where to buy it, or <b>@once</b> for a one-off.`;
     h += `<p class="res-tip">Type to find anything, including items you've checked off. Press Enter to add something new. ${where}</p>`;
   } else {
-    const qn = norm(name);
-    const ms = state.items.map(i => [i, score(norm(i.name), qn)]).filter(x => x[1] > 0)
-      .sort((a, b) => b[1] - a[1] || a[0].name.localeCompare(b[0].name)).slice(0, 8).map(x => x[0]);
-    const exact = ms.find(i => norm(i.name) === qn);
-    if (ms.length) h += `<div class="res-h">Already on file</div>` + ms.map(i => resRow(i, name)).join('');
-    if (!exact) {
-      const dc = defaultCat(), nw = newWhere(pq, false);
-      const whereTxt = (nw.stores.map(id => store(id).name).join(', ') || 'Anywhere') + (nw.once ? ' · one-off' : '');
-      h += `<div class="res-h">New item</div><button class="res-row" data-add="${dc || ''}"><span class="plus">${I.plus}</span><span class="rmain"><span>Add <b>${esc(name)}</b></span><span class="rmeta">to ${esc(dc ? cat(dc).name : 'Unsorted')} · ${esc(whereTxt)}</span></span><kbd>Enter</kbd></button>`;
-      if (!nw.once) h += `<button class="res-row" data-add-once="${dc || ''}"><span class="plus alt">${I.plus}</span><span class="rmain"><span>Add as a one-off</span><span class="rmeta">Removed when you check it off, so it won't clutter your history</span></span></button>`;
-      const others = state.cats.filter(c => c.id !== dc);
-      if (others.length) h += `<div class="catpick"><span>Or add to</span>${others.map(c => `<button class="chip" data-add="${c.id}">${esc(c.name)}</button>`).join('')}</div>`;
-    }
+    const r = found(pq);
+    h += r.hit ? foundHTML(r.hit, r.kind, pq) : newItemHTML(pq, r.more);
   }
   resultsEl.innerHTML = h;
 }
@@ -697,87 +884,98 @@ function openSearch() {
   resultsEl.scrollTop = 0;
   renderResults();
 }
-function closeSearch(blur) {
-  resultsEl.hidden = true;
-  q.value = ''; flash = null; qclear.hidden = true;
-  if (blur) q.blur();
+// Closing only hides the results. What you typed stays in the box until you add it, pick something or clear it.
+function closeSearch() {
+  resultsEl.hidden = true; flash = null;
+  appEl.classList.remove('typing');
+  q.blur();
 }
+function clearSearch() { q.value = ''; qclear.hidden = true; find = {...FIND0}; }
 function noteInSearch(msg, action, fn) { flash = {msg, action, fn}; renderResults(); resultsEl.scrollTop = 0; }
 
-function applyTags(it, tags) { if (tags.length) it.stores = sortStores(it.stores.concat(tags)); }
-function bringBack(it, tags) {
-  const snap = snapshot();
-  it.done = false; it.doneAt = 0; applyTags(it, tags);
-  q.value = '';
+// Uses an item you already have, from the box. One that's on another store's list asks first: both lists, or just this one?
+function useFromSearch(it, pq, only) {
+  const snap = snapshot(), r = reuse(it, pq, only);
+  clearSearch();
   commit();
-  const c = cat(it.cat);
-  const msg = `${it.name} is back on your list` + (c ? ` (${c.name})` : '');
-  if (!resultsEl.hidden) noteInSearch(msg, 'Undo', () => restore(snap)); else note(msg, 'Undo', () => restore(snap));
+  noteInSearch(r.msg, 'Undo', () => restore(snap));
+}
+function foundAct(act, it, pq) {
+  if (act === 'no') { find.force = true; find.use = null; renderResults(); return; }
+  if (act === 'show' || (act === 'go' && !it.done && covers(it, pq))) return jumpTo(it.id);
+  useFromSearch(it, pq, act === 'alt');
 }
 function addItem(name, cid, pq, forceOnce) {
   const snap = snapshot();
-  if (!cid || !cat(cid)) cid = defaultCat() || ensureCat();
-  const {stores, once} = newWhere(pq, forceOnce);
-  const it = {id: uid(), name, cat: cid, stores, once, done: false, doneAt: 0, addedAt: Date.now()};
-  let last = -1;
-  state.items.forEach((x, k) => { if (x.cat === cid) last = k; });
-  state.items.splice(last >= 0 ? last + 1 : state.items.length, 0, it);
-  ui.lastCat = cid;
+  if (!cat(cid)) cid = ensureCat();
+  const {stores, once} = newWhere(pq, forceOnce), c = cat(cid);
+  insertAt({id: uid(), name, cat: cid, stores, once, done: false, doneAt: 0, addedAt: Date.now()}, cid, null);
   ui.collapsed[cid] = false;
-  q.value = '';
+  clearSearch();
   commit();
-  noteInSearch(`Added ${name} to ${cat(cid).name}` + (once ? ' as a one-off' : ''), 'Undo', () => restore(snap));
+  noteInSearch(`Added ${name}${isNoCat(c) ? ' without a category' : ` to ${c.name}`}${stores.length ? `, for ${storeTxt(stores)}` : ''}${once ? ', as a one-off' : ''}`, 'Undo', () => restore(snap));
 }
 function submitQuery() {
-  const pq = parseQuery(q.value), {name, tags} = pq;
-  if (!name) return;
-  const exact = state.items.find(i => norm(i.name) === norm(name));
-  if (!exact) return addItem(name, null, pq);
-  if (exact.done) return bringBack(exact, tags);
-  if (tags.length) { applyTags(exact, tags); persist(); }
-  q.value = '';
-  noteInSearch(`${exact.name} is already on your list`, 'Show', () => jumpTo(exact.id));
+  const pq = parseQuery(q.value);
+  if (!pq.name) return;
+  const r = found(pq);
+  if (r.hit) foundAct('go', r.hit, pq); else addItem(pq.name, chosenCat(pq.name), pq);
+}
+function flashRow(id, scroll) {
+  const el = listEl.querySelector(`.item[data-id="${id}"]`);
+  if (!el) return;
+  if (scroll) scrollToEl(el, true);
+  el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
 }
 function jumpTo(id) {
   const it = item(id);
   if (!it) return;
-  closeSearch(true);
+  clearSearch(); closeSearch();
   if (!visible(it)) { ui.store = 'all'; ui.only = false; }
   if (ui.view === 'tabs') ui.tab = it.cat;
   else ui.collapsed[it.cat] = false;
   if (it.done) ui.openDone[it.cat] = true;
   render();
-  const el = listEl.querySelector(`.item[data-id="${id}"]`);
-  if (el) { scrollToEl(el, true); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+  flashRow(id, true);
 }
 
 q.addEventListener('focus', openSearch);
-q.addEventListener('input', () => { flash = null; renderResults(); resultsEl.scrollTop = 0; });
+q.addEventListener('input', () => { flash = null; find = q.value ? {...FIND0, pick: find.pick} : {...FIND0}; renderResults(); resultsEl.scrollTop = 0; });
 q.addEventListener('keydown', e => {
   if (e.key === 'Enter') { e.preventDefault(); submitQuery(); }
-  else if (e.key === 'Escape') closeSearch(true);
+  else if (e.key === 'Escape') closeSearch();
 });
 $('omni').addEventListener('click', e => { if (!e.target.closest('button')) q.focus(); });
 $('omni').addEventListener('submit', e => { e.preventDefault(); submitQuery(); });
 q.addEventListener('paste', e => pasteLines(e, true));
 qclear.innerHTML = I.x;
 qclear.addEventListener('pointerdown', e => e.preventDefault());
-qclear.addEventListener('click', () => { q.value = ''; flash = null; renderResults(); q.focus(); });
+qclear.addEventListener('click', () => { clearSearch(); flash = null; if (!resultsEl.hidden) renderResults(); q.focus(); });
 resultsEl.addEventListener('pointerdown', e => { if (e.target.closest('button')) e.preventDefault(); });
 resultsEl.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.hasAttribute('data-flash')) { const f = flash; flash = null; if (f && f.fn) f.fn(); if (!resultsEl.hidden) renderResults(); return; }
-  const pq = parseQuery(q.value), {name, tags} = pq;
+  if (b.hasAttribute('data-more')) { find.more = true; renderResults(); return; }
+  if (b.dataset.pick) {
+    find.pick = b.classList.contains('on') ? '' : b.dataset.pick;
+    const byKey = resultsEl.contains(document.activeElement);
+    renderResults();
+    if (byKey) resultsEl.querySelector(`[data-pick="${b.dataset.pick}"]`).focus();
+    return;
+  }
+  const pq = parseQuery(q.value);
   if (b.dataset.res) {
     const it = item(b.dataset.res);
     if (!it) return;
-    if (it.done) bringBack(it, tags);
-    else { if (tags.length) { applyTags(it, tags); persist(); } jumpTo(it.id); }
+    if (covers(it, pq)) { if (it.done) useFromSearch(it, pq); else jumpTo(it.id); return; }
+    if (!pq.name) q.value = it.name;
+    find.use = it.id; renderResults(); resultsEl.scrollTop = 0;
     return;
   }
-  if (b.hasAttribute('data-add') && name) addItem(name, b.dataset.add || null, pq);
-  if (b.hasAttribute('data-add-once') && name) addItem(name, b.dataset.addOnce || null, pq, true);
+  if (!pq.name) return;
+  if (b.dataset.found) { const r = found(pq); if (r.hit) foundAct(b.dataset.found, r.hit, pq); return; }
+  if (b.hasAttribute('data-add')) addItem(pq.name, chosenCat(pq.name), pq, b.dataset.add === 'once');
 });
 
 /* ---------- item + category actions ---------- */
@@ -806,25 +1004,58 @@ function insertAt(it, cid, after) {
   else arr.forEach((x, k) => { if (x.cat === cid) idx = k + 1; });
   arr.splice(idx < 0 ? arr.length : idx, 0, it);
 }
-// Adds one written line. A name already on file is brought back instead of duplicated.
-function addFromLine(L, text, done) {
-  const pq = parseQuery(text);
-  if (!pq.name) return null;
-  const ex = state.items.find(i => norm(i.name) === norm(pq.name));
-  if (ex) {
-    const wasDone = ex.done;
-    if (wasDone && !done) {
-      ex.done = false; ex.doneAt = 0;
-      // Written in its own category: it reappears right where you wrote it.
-      if (ex.cat === L.cat) { state.items.splice(state.items.indexOf(ex), 1); insertAt(ex, L.cat, L.after); }
-    }
-    applyTags(ex, pq.tags);
-    return {item: ex, existed: true, wasDone};
-  }
+// Adds one line as a new item. No category given (a list pasted into the box): it goes with the guess.
+function addFromLine(L, pq, done) {
   const {stores, once} = newWhere(pq, false);
-  const it = {id: uid(), name: pq.name, cat: L.cat, stores, once, done: !!done, doneAt: done ? Date.now() : 0, addedAt: Date.now()};
-  insertAt(it, L.cat, done ? null : L.after);
-  return {item: it};
+  const it = {id: uid(), name: pq.name, cat: L.cat || guessCat(pq.name) || ensureCat(), stores, once, done: !!done, doneAt: done ? Date.now() : 0, addedAt: Date.now()};
+  insertAt(it, it.cat, done ? null : L.after);
+  return it;
+}
+// Uses an item you already have for the line. Checked off in this category: it reappears right where you wrote it.
+function reuseInLine(L, it, pq, only) {
+  const back = it.done, r = reuse(it, pq, only);
+  if (it.cat === L.cat) {
+    if (back) { state.items.splice(state.items.indexOf(it), 1); insertAt(it, L.cat, L.after); }
+    if (visible(it)) L.after = it.id;
+  }
+  return r;
+}
+function lineFound() {
+  const L = ui.line, inp = $('line-in'), pq = parseQuery(L && inp ? inp.value : '');
+  const r = !pq.name || L.mode !== 'new' || L.force ? {hit: null} : lookUp(pq);
+  return {pq, hit: r.hit, kind: r.kind};
+}
+// While you write: says so under the line when the item is already on a list, any store's.
+function drawLineCard() {
+  const {pq, hit, kind} = lineFound(), inp = $('line-in');
+  let el = listEl.querySelector('.linecard');
+  if (!hit) { if (el) el.remove(); return; }
+  if (!el) {
+    el = document.createElement('div');
+    el.className = 'linecard'; el.setAttribute('role', 'status');
+    inp.closest('.item').after(el);
+  }
+  el.innerHTML = foundHTML(hit, kind, pq, true);
+  // Bring the card into view, but never push the line itself under the category name.
+  const lr = listEl.getBoundingClientRect();
+  const over = Math.min(el.getBoundingClientRect().bottom - lr.bottom + 8, inp.getBoundingClientRect().top - lr.top - 50);
+  if (over > 0) listEl.scrollTop += over;
+}
+function useInLine(it, pq, only) {
+  const snap = snapshot(), name = pq.name, typed = norm(name) !== norm(it.name), L = ui.line, r = reuseInLine(L, it, pq, only);
+  L.force = false;
+  commit();
+  flashRow(it.id);
+  if (r.changed) note(r.msg, 'Undo', () => restore(snap));
+  else if (typed) note(r.msg, 'Add mine too', () => { addFromLine({cat: L.cat, after: it.cat === L.cat ? it.id : null}, pq); commit(); });
+  else note(r.msg, 'Show', () => jumpTo(it.id));
+}
+function lineFoundAct(act) {
+  const {pq, hit} = lineFound();
+  if (!hit) return;
+  if (act === 'no') { ui.line.force = true; drawLineCard(); return; }
+  if (act === 'show' || (act === 'go' && !hit.done && covers(hit, pq))) { ui.line = null; jumpTo(hit.id); return; }
+  useInLine(hit, pq, act === 'alt');
 }
 function shownHere(it) { return visible(it); }
 function whereName(it) { return it.once ? 'one-off' : it.stores.length ? it.stores.map(id => store(id).name).join(', ') : 'anywhere'; }
@@ -841,14 +1072,32 @@ function editItem(id) {
   ui.line = {mode: 'edit', id};
   render();
 }
+// Leaving a line keeps what you wrote. The same item is used, not doubled; a likely typo is added as written, with a way to swap.
+function leaveLine(L, pq) {
+  if (!pq.name) return false;
+  const snap = snapshot(), {hit, kind} = L.force ? {hit: null} : lookUp(pq);
+  if (kind === 'same') {
+    const r = reuseInLine(L, hit, pq);
+    if (r.changed) note(r.msg, 'Undo', () => restore(snap)); else note(r.msg, 'Show', () => jumpTo(hit.id));
+    return r.changed;
+  }
+  addFromLine(L, pq);
+  if (hit) note(`Added ${pq.name}. You already have ${hit.name}${hit.done ? ', checked off' : ` on ${listTxt(hit.stores)}`}.`, 'Use that one', () => {
+    state = clean(JSON.parse(snap));
+    const r = reuseInLine(L, item(hit.id), pq);
+    commit(); note(r.msg);
+  });
+  return true;
+}
 // Applies what's typed in the open line to the data, without redrawing. Returns true if anything changed.
 function saveLineQuiet() {
   const L = ui.line;
   if (!L) return false;
-  const inp = $('line-in'), v = inp ? tidy(inp.value) : '';
+  const inp = $('line-in'), v = inp ? tidy(inp.value) : '', card = listEl.querySelector('.linecard');
+  if (card) card.remove();
   ui.line = null;
   let changed = false;
-  if (L.mode === 'new') { if (v && addFromLine(L, v)) changed = true; }
+  if (L.mode === 'new') { if (v) changed = leaveLine(L, parseQuery(v)); }
   else { const it = item(L.id); if (it && v && v !== it.name) { it.name = v; changed = true; } }
   if (changed) persist();
   return changed;
@@ -886,25 +1135,22 @@ function lineEnter() {
     return;
   }
   if (!v) { ui.line = null; render(); return; }   // Enter on an empty line = done writing
-  const r = addFromLine(L, v);
-  if (!r) { inp.value = ''; return; }
+  const {pq, hit} = lineFound();
+  if (!pq.name) { inp.value = ''; return; }
+  if (hit) { useInLine(hit, pq); return; }
+  const it = addFromLine(L, pq);
+  L.force = false;
   persist();
-  if (r.existed) {
-    if (r.item.cat === L.cat && !r.item.done) L.after = r.item.id;
-    render();
-    const where = r.item.cat !== L.cat ? ` in ${cat(r.item.cat).name}` : '';
-    note(r.wasDone ? `${r.item.name} was checked off. It's back on your list${where}.` : `${r.item.name} is already on your list${where}.`);
-    return;
-  }
   // Keep the same input (and the keyboard) and slot the new item in above it.
   const row = inp.closest('.line-row');
-  if (shownHere(r.item)) {
+  if (shownHere(it)) {
     const tmp = document.createElement('div');
-    tmp.innerHTML = itemHTML(r.item);
+    tmp.innerHTML = itemHTML(it);
     row.before(tmp.firstElementChild);
-    L.after = r.item.id;
-  } else note(`Added ${r.item.name} (${whereName(r.item)}). It's hidden in this view.`);
+    L.after = it.id;
+  } else note(`Added ${it.name} (${whereName(it)}). It's hidden in this view.`);
   inp.value = '';
+  drawLineCard();
   refreshCounts(row);
   scrollToEl(row, false);
 }
@@ -924,6 +1170,16 @@ function parseLines(text) {
     return m ? {name: tidy(raw.slice(m[0].length)), done: !!(m[1] || m[3])} : {name: tidy(raw), done: false};
   }).filter(x => x.name);
 }
+// One pasted line. The exact name on file is used instead of doubled; nothing else is guessed, since you can't be asked line by line.
+function pasteOne(L, row) {
+  const pq = parseQuery(row.name);
+  if (!pq.name) return null;
+  const ex = state.items.find(i => norm(i.name) === norm(pq.name));
+  if (!ex) return {it: addFromLine(L, pq, row.done)};
+  const back = ex.done, at = {...L};
+  if (!row.done) { reuseInLine(at, ex, pq); if (back) L.after = at.after; }
+  return {it: ex, existed: true};
+}
 // Pasting several lines adds one item per line. Checked boxes (☑, [x]) come in as checked off.
 function pasteLines(e, fromBar) {
   const text = e.clipboardData ? e.clipboardData.getData('text') : '';
@@ -933,7 +1189,7 @@ function pasteLines(e, fromBar) {
   if (!rows.length) return;
   const snap = snapshot();
   let L;
-  if (fromBar) L = {mode: 'new', cat: defaultCat() || ensureCat(), after: null};
+  if (fromBar) L = {mode: 'new', cat: null, after: null};
   else {
     const cur = ui.line, inp = $('line-in');
     if (!cur || !inp) return;
@@ -945,18 +1201,22 @@ function pasteLines(e, fromBar) {
       L = {mode: 'new', cat: it.cat, after: it.done ? null : it.id};
     } else {
       L = {mode: 'new', cat: cur.cat, after: cur.after};
-      if (v) { const r0 = addFromLine(L, v); if (r0 && !r0.existed) L.after = r0.item.id; }
+      const r0 = v && pasteOne(L, {name: v});
+      if (r0 && !r0.existed) L.after = r0.it.id;
     }
   }
-  let added = 0, back = 0;
+  const had = [];
+  let added = 0;
   for (const row of rows) {
-    const r = addFromLine(L, row.name, row.done);
+    const r = pasteOne(L, row);
     if (!r) continue;
-    if (r.existed) back++; else { added++; if (!row.done) L.after = r.item.id; }
+    if (r.existed) { if (!had.includes(r.it)) had.push(r.it); } else { added++; if (!row.done && L.cat) L.after = r.it.id; }
   }
   ui.line = fromBar ? null : {mode: 'new', cat: L.cat, after: L.after};
-  const msg = `Added ${added} item${added === 1 ? '' : 's'} to ${cat(L.cat).name}` + (back ? `. ${back} ${back === 1 ? 'was' : 'were'} already on file.` : '');
-  if (fromBar) { q.value = ''; commit(); noteInSearch(msg, 'Undo', () => restore(snap)); }
+  const names = had.slice(0, 3).map(i => i.name + (i.stores.length ? ` (${storeTxt(i.stores)})` : ''));
+  if (had.length > 3) names.push(`${had.length - 3} more`);
+  const msg = `Added ${added} item${added === 1 ? '' : 's'}${L.cat ? ` to ${cat(L.cat).name}` : ''}.` + (had.length ? ` You already had ${joined(names)}.` : '');
+  if (fromBar) { clearSearch(); commit(); noteInSearch(msg, 'Undo', () => restore(snap)); }
   else { commit(); note(msg, 'Undo', () => { ui.line = null; restore(snap); }); }
 }
 function deleteItem(id) {
@@ -1049,6 +1309,8 @@ listEl.addEventListener('click', e => {
     return;
   }
   if (hostItem && mv) return moveItem(hostItem.id, mv.dataset.move);
+  const fb = e.target.closest('.linecard [data-found]');
+  if (fb) return lineFoundAct(fb.dataset.found);
   const a = e.target.closest('[data-act]');
   if (!a) return;
   const sec = a.closest('.cat'), cid = sec && sec.dataset.cat;
@@ -1081,6 +1343,7 @@ listEl.addEventListener('keydown', e => {
     else if (e.key === 'Escape') finishRename(false);
   }
 });
+listEl.addEventListener('input', e => { if (e.target.id === 'line-in' && ui.line) { ui.line.force = false; drawLineCard(); } });
 listEl.addEventListener('submit', e => { e.preventDefault(); if (e.target.matches('[data-lineform]')) lineEnter(); });
 listEl.addEventListener('paste', e => { if (e.target.id === 'line-in') pasteLines(e, false); });
 listEl.addEventListener('contextmenu', e => { if (e.target.closest('.item, .cat-h')) e.preventDefault(); });
@@ -1130,6 +1393,8 @@ storesEl.addEventListener('click', e => {
     render(); listEl.scrollTop = 0;
   }
 });
+// Switching stores while you search keeps the text and the keyboard.
+storesEl.addEventListener('pointerdown', e => { if (!resultsEl.hidden && e.target.closest('[data-store]')) e.preventDefault(); });
 storesEl.addEventListener('keydown', e => {
   if (e.target.id !== 'newStore') return;
   if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); }
@@ -1208,7 +1473,7 @@ function renderMenu() {
 menuBtn.innerHTML = I.more;
 menuBtn.addEventListener('click', () => {
   if (!menuEl.hidden) { menuEl.hidden = true; return; }
-  closeSearch(true); finishLine(true); ui.opts = null; finishRename(true);
+  closeSearch(); finishLine(true); ui.opts = null; finishRename(true);
   menuMode = 'main'; renderMenu(); menuEl.hidden = false;
 });
 menuEl.addEventListener('click', e => {
@@ -1242,7 +1507,7 @@ menuEl.addEventListener('click', e => {
     menuEl.hidden = true;
     if (m === 'sample') { state = sample(); ui.hint = true; }
     else { state = {v: 1, savedAt: 0, sample: false, stores: state.stores, cats: [], items: []}; ui.hint = false; }
-    ui.store = 'all'; ui.only = false; ui.collapsed = {}; ui.openDone = {}; ui.tab = null; ui.lastCat = null;
+    ui.store = 'all'; ui.only = false; ui.collapsed = {}; ui.openDone = {}; ui.tab = null;
     commit(); listEl.scrollTop = 0;
     note(m === 'sample' ? 'Sample list loaded' : 'Cleared. Your stores are still here.', 'Undo', () => restore(snap));
   }
@@ -1254,11 +1519,11 @@ window.addEventListener('click', e => {
   // A drag or swipe ends with a pointerup; swallow the click that follows it so it doesn't also tap something.
   if (swallowClick) { swallowClick = false; e.preventDefault(); e.stopPropagation(); return; }
   const t = e.target;
-  if (ui.line && !t.closest('#line-in')) finishLine(true);
+  if (ui.line && !t.closest('#line-in, .linecard')) finishLine(true);
   if (ui.opts && !t.closest('.opts, .has-opts .kebab')) { ui.opts = null; render(); }
   if (ui.renaming && !t.closest('.cat-h.renaming')) finishRename(true);
   if (ui.editStore && !t.closest('#storebar')) finishStoreEdit(true);
-  if (!resultsEl.hidden && !t.closest('#results, #omni')) closeSearch(true);
+  if (!resultsEl.hidden && !t.closest('#results, #omni, #stores')) closeSearch();
   if (!menuEl.hidden && !t.closest('#menu, #menuBtn')) menuEl.hidden = true;
 }, true);
 document.addEventListener('pointerdown', () => { swallowClick = false; }, true);
@@ -1452,7 +1717,7 @@ function endDrag() {
 }
 
 listEl.addEventListener('pointerdown', e => {
-  if (e.target.closest('.opts button, .cat-h.renaming button')) { e.preventDefault(); return; }
+  if (e.target.closest('.opts button, .cat-h.renaming button, .linecard button')) { e.preventDefault(); return; }
   if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0) || drag) return;
   // Closing an open editor re-renders the list, so find what is under the finger now.
   const t = e.target.isConnected ? e.target : document.elementFromPoint(e.clientX, e.clientY);

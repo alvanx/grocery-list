@@ -1,4 +1,4 @@
-# Aisle: grocery list design (v0.5)
+# Aisle: grocery list design (v0.6)
 
 Working name. A compact, Keep-style list built around three fixes:
 
@@ -14,7 +14,7 @@ Clickable prototype: `prototype/aisle.html` (published as a private Claude artif
 |---|---|
 | **Item** | Free text ("Eggs, 24 pack"). Belongs to one category. Either *on the list* or *checked off*. Never "used up": checked-off items wait in their category until you need them again. |
 | **One-off item** | Something you'll buy once ("Birthday candles"). Removed when you check it off (with Undo), so it never clutters your history or search. |
-| **Category** | Your own groups, in your own order. Drag to reorder. Rename by tapping the name. |
+| **Category** | Your own groups, in your own order. Drag to reorder. Rename by tapping the name. Items added without one wait in **No category** at the top of the list, which only shows while it holds something. |
 | **Store** | A tag on an item. No tag = **Anywhere** (bananas). One or more tags = only those stores (paper towels → Costco). |
 | **Store view** | Tap a store chip: that store's items **plus** anywhere items. Switch on "Hide items I can buy anywhere" to get a dedicated Costco-only list. |
 | **Store aisle order** | Each store can order the categories its own way (Costco: household first, frozen last). Set it by selecting the store and dragging categories. The main list (All) keeps its own order; a store without one follows the main order. |
@@ -66,7 +66,7 @@ Adding should feel like writing on paper:
 - Every category ends with a faint **+ Add item** line. Tap it and type.
 - **Enter** saves the line and opens the next one right below it, so the keyboard stays up. **Enter on an empty line** finishes.
 - **Backspace on an empty line** jumps back up to the previous item to fix it.
-- Writing a name that's already on file (say "Garlic", checked off last week) puts that item back on the list instead of making a duplicate.
+- Writing something you already have shows it right under the line, with the list it's on (see "Already on a list" below). Enter uses that item instead of making a duplicate.
 - **Paste a list** (from Keep, a note, a text) and every line becomes an item. Bullets and checkboxes are cleaned up. Ticked lines (☑, [x]) come in as checked off.
 - New lines follow the same store rule as everything else: Anywhere on the main list, the store's tag inside a store view.
 
@@ -75,15 +75,34 @@ Adding should feel like writing on paper:
 One box does both jobs:
 
 - **Empty + tapped:** shows *Recently checked off* as one-tap chips.
-- **Typing:** instantly matches every item, on the list or checked off, with its category, stores and when you last checked it off. Tap → it's back on the list. Typos are forgiven ("chkn" finds "Chicken thighs").
-- **New name + Enter:** adds it. The row shows where it will go ("to Produce"); category chips underneath let you pick another with one tap.
-- **Add as a one-off:** a second row under "Add …", one tap.
+- **Typing something new:** the category comes first, then how to add it.
+  1. **Category chips**, with the likely one already filled in. The guess comes from the name, never from the last category you used. No guess means nothing is selected: pick one, or skip it.
+  2. **Add** (also Enter) and **Add as one-off**, side by side. Both say where the item will go ("to Household").
+- **Typing something you have:** says so, and on which list. See the next section.
+- **Similar items** ("milk" when you have "Oat milk") are listed above the categories with their store. They never change what Add does.
+- **What you type stays** until you add it, pick something or clear it. The category chips stand in for the tabs while you type, and switching stores keeps the text.
 - **Shortcuts while typing:** `@costco` marks a store, `@anywhere` clears stores, `@once` makes a one-off.
-- The keyboard stays open, so you can add five things in a row. Pasting a multi-line list here works too.
+- The keyboard stays open, so you can add five things in a row. Pasting a multi-line list here works too; each line gets its own guessed category.
+
+## Already on a list
+
+Checked while you type, across all stores, in the box and in the list. It runs on the phone, without AI.
+
+| You type | It says | You can |
+|---|---|---|
+| The same item (also a plural, another word order or pack size) | "Already on your **Costco** list" | see the choices below |
+| A likely typo | "Did you mean Chicken thighs? On your **Costco** list" | the same, or keep what you typed |
+| Something you checked off | "You've bought this before" | Add it back |
+
+- **On another store's list:** two equal choices. **Put on both** (also Enter) keeps it on Costco and adds Aldi; checking it off once clears both. **Move to Aldi** takes it off Costco. For checked-off items the second one is **Only Aldi**.
+- **On the list you're looking at:** Show it.
+- Every message afterwards names the list and category, with Undo.
+- A typed word that is a real grocery word is never treated as a typo ("beet" and "beef").
+- Different names for the same thing (scallions and green onions) are not caught. That would need AI, which is undecided because item names would leave the phone.
 
 ## Decisions I made (easy to change)
 
-- **Where new items go:** on the main list (All), new items are **Anywhere**. Inside a store (the Costco chip selected), they're marked **Costco**. The add row always shows this before you add, and you can change it later from the item's ⋮ menu.
+- **Where new items go:** on the main list (All), new items are **Anywhere**. Inside a store (the Costco chip selected), they're marked **Costco**. The add buttons always show this before you add, and you can change it later from the item's ⋮ menu.
 - Checked-off items sort most recent first.
 - Empty categories are hidden inside store views (less clutter), shown in All.
 - In the prototype the bar is at the top so the phone keyboard can't cover it. The Android app can dock it at the bottom for thumbs.
