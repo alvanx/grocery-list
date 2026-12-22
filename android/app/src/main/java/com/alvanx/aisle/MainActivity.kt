@@ -10,6 +10,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -119,6 +120,20 @@ class MainActivity : ComponentActivity() {
         }
 
         setContentView(frame)
+
+        // Back closes whatever is open in the page (a full-screen page, the menu, search)
+        // before it leaves the app. The page answers through window.aisleBack().
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                web.evaluateJavascript("window.aisleBack ? window.aisleBack() : false") { handled ->
+                    if (handled != "true") {
+                        isEnabled = false
+                        onBackPressedDispatcher.onBackPressed()
+                        isEnabled = true
+                    }
+                }
+            }
+        })
 
         if (savedInstanceState != null) {
             web.restoreState(savedInstanceState)

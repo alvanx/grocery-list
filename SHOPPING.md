@@ -119,8 +119,19 @@ If the assistant doesn't report back, the app asks "anything missing?" as in sec
 
 ## 7. Build order
 
-1. **Preferences on items, the "In cart" state and the "did it go through?" check.** Works today, with no server.
-2. **Checklist send.** Works for any store.
+1. ✅ **Preferences on items, the "In cart" state and the "did it go through?" check.** Built (v0.5, below). Works today, with no server.
+2. **Checklist send.** Works for any store. A first version is in: **Copy list** on the send screen.
+
+### What step 1 built
+
+- **Preferences:** an item's **⋮** → **Preferences** opens a full page: brands, must-haves, a note, avoid, and the usual product per store (product, size, product number or link, Exact/Brand/Similar). Saves as you type. In a store view, the usual product there shows under the item's name.
+- **Send list** (in a store view): every item still to buy there, each with its usual product or preferences, or **New** if it has none. Tap one to set it. Uncheck what you'll get elsewhere. **Not sold here** takes it off that store for good (undo in the item's **⋮**).
+  - **Copy list:** plain text with products, to paste into a store's app or an assistant.
+  - **Mark as in cart:** the items turn grey with an **In cart** tag and stop counting as to buy.
+- **"Did your Costco order go through?"** appears once you've left the app and come back (or after 20 minutes): **Yes, all of it**, **Some were missing** (tap those; they go back on the list), or **Not yet**.
+- **Purchase dates:** every check-off now records when, and where if known.
+- The phone's **back** button closes these pages before it leaves the app.
+- Older app versions drop these new details when they sync, so update every device.
 3. **Online server, sign-in and the assistant connection.** This is the biggest step: Instacart and Walmart become possible through the person's own assistant.
 4. **Instacart link**, once the key is approved.
 5. **Walmart review screen.**
@@ -128,7 +139,7 @@ If the assistant doesn't report back, the app asks "anything missing?" as in sec
 
 ## Open questions
 
-1. Should **In cart** items stay visible on the list, or fold away like lookout items?
+1. ~~Should **In cart** items stay visible on the list, or fold away?~~ Built as visible and grey; revisit after real use.
 2. The list has no quantities yet (DESIGN.md: "x2" in the name). Sending defaults to 1. Is that enough?
 
 ---

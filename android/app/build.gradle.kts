@@ -28,8 +28,8 @@ android {
         applicationId = "com.alvanx.aisle"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
-        versionName = "0.4"
+        versionCode = 6
+        versionName = "0.5"
     }
 
     sourceSets["main"].assets.srcDir(generatedAssets)

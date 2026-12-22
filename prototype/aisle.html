@@ -246,6 +246,55 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 .m-err{margin:8px 6px 2px;color:var(--danger);font-size:13px}
 .m-in{width:100%;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:16px/1.3 var(--f-ui);padding:9px 10px}
 
+/* In cart: sent to a store's online cart, not bought yet. Still on the list, greyed, not counted. */
+.item.incart .name{color:var(--muted)}
+.item.incart .box{border-style:dashed}
+.tag.cart{background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 50%,transparent)}
+.usual{display:block;margin-top:2px;font-size:12.5px;color:var(--muted)}
+.pref-btn{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}
+/* "Did your Costco order go through?" */
+.ask{margin:10px 0 4px;padding:12px 12px 12px 14px;border:1px solid var(--line);border-left:4px solid var(--c,var(--accent));border-radius:14px;background:var(--surface)}
+.ask-t{font:700 16px/1.3 var(--f-head)}
+.ask-s{margin-top:3px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.ask-b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ask-b .btn{height:40px;border-radius:10px}
+.ask .where{margin-top:10px}
+
+/* Full-screen pages over the list: an item's preferences, and getting a store's list ready to send. */
+/* Reaches over the page's side margins too, so the store chips scrolling under it don't peek out. */
+.sheet{--gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px));
+  position:absolute;top:0;bottom:0;left:calc(-1*var(--gl));right:calc(-1*var(--gr));padding-inline:var(--gl) var(--gr);
+  z-index:20;display:flex;flex-direction:column;background:var(--bg)}
+.sh-top{flex:none;display:flex;align-items:center;gap:4px;padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.sh-top .icon-btn{margin-left:-8px}
+.sh-t{flex:1;min-width:0;font:700 19px/1.2 var(--f-head);overflow-wrap:anywhere}
+.sh-t small{display:block;margin-top:2px;font:13px var(--f-ui);color:var(--muted)}
+.sh-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:4px 0 24px}
+.sh-foot{flex:none;display:flex;gap:8px;padding:10px 0 max(12px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}
+.sh-foot .btn{flex:1;height:46px;border-radius:12px;font-size:15px}
+.sh-foot .btn:disabled{opacity:.45;cursor:default}
+.sh-h{padding:18px 2px 8px;font:700 11.5px/1 var(--f-ui);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.sh-p{margin:2px 2px 10px;font-size:13.5px;color:var(--muted)}
+.sh-card{display:flex;flex-direction:column;gap:12px;margin-bottom:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.sh-card-h{display:flex;align-items:center;gap:8px;font:700 15px var(--f-ui)}
+.sh-card-h .dot{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fld>span{font-size:12.5px;color:var(--muted)}
+.fld input{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:var(--bg);color:var(--ink);font:16px var(--f-ui);outline:0}
+.fld input:focus{border-color:var(--accent)}
+.fld2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}
+.srow{display:flex;align-items:flex-start;gap:2px;padding:4px 0;border-bottom:1px solid var(--line)}
+.srow .check{height:44px}
+.srow.on .box{background:var(--accent);border-color:var(--accent)}
+.srow.on .box svg{opacity:1}
+.srow-m{flex:1;min-width:0;padding:10px 4px 10px 0;border:0;background:none;color:var(--ink);text-align:left;font:15px/1.3 var(--f-ui)}
+.srow-n{display:block;font-weight:700;overflow-wrap:anywhere}
+.srow-p{display:block;margin-top:2px;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.srow:not(.on) .srow-n{color:var(--muted);font-weight:400}
+.srow .link{margin-top:6px;font-size:13px;font-weight:400;color:var(--muted)}
+#app.sheeting .snack{bottom:84px}
+.new-b{display:inline-block;margin-right:6px;padding:2px 7px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font:700 11px/1.3 var(--f-ui)}
+
 .snack{position:absolute;left:50%;bottom:16px;z-index:40;transform:translateX(-50%);display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;padding:8px 8px 8px 16px;border-radius:12px;background:var(--ink);color:var(--bg);box-shadow:var(--shadow);font-size:14px}
 .snack span{padding-block:4px}
 .snack button{flex:none;border:0;background:none;padding:6px 8px;color:var(--snack-act);font:700 14px var(--f-ui)}
@@ -285,6 +334,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
     <main id="list" aria-label="Grocery list"></main>
     <div id="results" aria-label="Search results" hidden></div>
   </div>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" hidden></div>
   <div id="menu" class="menu" hidden></div>
   <div id="snack" class="snack" role="status" aria-live="polite" hidden></div>
 </div>
@@ -297,7 +347,7 @@ const reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce
 const $ = id => document.getElementById(id);
 const appEl = $('app'), listEl = $('list'), resultsEl = $('results'), storesEl = $('stores'), storebarEl = $('storebar'),
       tabsEl = $('tabs'), tabrowEl = $('tabrow'), q = $('q'), qclear = $('qclear'), menuEl = $('menu'), snackEl = $('snack'),
-      menuBtn = $('menuBtn');
+      menuBtn = $('menuBtn'), sheetEl = $('sheet');
 
 const NOCAT = 'No category';
 const isNoCat = c => c.name === NOCAT || c.name === 'Unsorted';
@@ -316,7 +366,8 @@ const I = {
   enter: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6a3 3 0 0 1-3 3H5M9 10l-4 4 4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   pencil: '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
   trash: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  ok: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  ok: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17 19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  back: '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 };
 const BOX = '<span class="box">' + I.tick + '</span>';
 
@@ -353,6 +404,43 @@ function sample() {
   return {v: 1, savedAt: 0, sample: true, stores, cats, items};
 }
 
+/* Preferences (SHOPPING.md, section 1). Two optional layers per item:
+   pref:  what you like at any store {brands: [best first], must: [MUSTS ids], avoid, note}
+   usual: your usual product per store {storeId: {product, size, ref, match}}; ref is the store's product number or link.
+   Also per item: notAt (stores that don't sell it), cart ({s: store, at}: sent to that store's online cart, not bought yet),
+   and buys ([{at, s}]: when it was bought, and where if known; feeds suggestions and price history later). */
+const MUSTS = [['organic', 'Organic'], ['gluten_free', 'Gluten-free'], ['vegan', 'Vegan'], ['kosher', 'Kosher'], ['sugar_free', 'Sugar-free'], ['low_fat', 'Low-fat'], ['fat_free', 'Fat-free'], ['unscented', 'Unscented']];
+const MATCH = [['exact', 'Exact', 'Only this product. Ask me if it\'s missing.'], ['brand', 'Brand', 'Same brand or line, closest size.'], ['similar', 'Similar', 'Anything that fits. Any brand is fine.']];
+const MUST_IDS = new Set(MUSTS.map(m => m[0])), MATCH_IDS = new Set(MATCH.map(m => m[0]));
+function txt(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+function strs(a, n) { return (Array.isArray(a) ? a : []).map(txt).filter(Boolean).slice(0, n); }
+function cleanPref(p) {
+  if (!p || typeof p !== 'object') return null;
+  const o = {brands: strs(p.brands, 12), must: strs(p.must, 12).filter(m => MUST_IDS.has(m)), avoid: txt(p.avoid).slice(0, 200), note: txt(p.note).slice(0, 200)};
+  return o.brands.length || o.must.length || o.avoid || o.note ? o : null;
+}
+// A store's entry is kept if it says anything: a product, or "any brand is fine" (Similar with no product).
+function cleanUsual(u, sids) {
+  if (!u || typeof u !== 'object') return null;
+  const o = {};
+  for (const sid of Object.keys(u)) {
+    const v = u[sid];
+    if (!sids.has(sid) || !v || typeof v !== 'object') continue;
+    const x = {product: txt(v.product).slice(0, 160), size: txt(v.size).slice(0, 60), ref: txt(v.ref).slice(0, 400), match: MATCH_IDS.has(v.match) ? v.match : 'brand'};
+    if (x.product || x.size || x.ref || x.match === 'similar') o[sid] = x;
+  }
+  return Object.keys(o).length ? o : null;
+}
+function cleanItemExtras(i, sids, o) {
+  const pref = cleanPref(i.pref); if (pref) o.pref = pref;
+  const usual = cleanUsual(i.usual, sids); if (usual) o.usual = usual;
+  const notAt = strs(i.notAt, 20).filter(x => sids.has(x)); if (notAt.length) o.notAt = notAt;
+  if (i.cart && sids.has(String(i.cart.s)) && !o.done && !o.look) o.cart = {s: String(i.cart.s), at: +i.cart.at || Date.now()};
+  const buys = (Array.isArray(i.buys) ? i.buys : []).filter(b => b && +b.at > 0).map(b => ({at: +b.at, s: txt(b.s)})).slice(-30);
+  if (buys.length) o.buys = buys;
+  return o;
+}
+
 function clean(s) {
   if (!s || !Array.isArray(s.items) || !Array.isArray(s.cats)) throw new Error('Not a list backup');
   const stores = (Array.isArray(s.stores) ? s.stores : []).filter(x => x && x.id && x.name)
@@ -360,7 +448,7 @@ function clean(s) {
   const cats = s.cats.filter(c => c && c.id).map(c => ({id: String(c.id), name: String(c.name || 'Untitled')}));
   const cids = new Set(cats.map(c => c.id)), sids = new Set(stores.map(x => x.id));
   stores.forEach(x => { if (x.order) x.order = x.order.filter(id => cids.has(id)); if (!x.order || !x.order.length) delete x.order; });
-  const items = s.items.filter(i => i && i.id && i.name && cids.has(String(i.cat))).map(i => ({
+  const items = s.items.filter(i => i && i.id && i.name && cids.has(String(i.cat))).map(i => cleanItemExtras(i, sids, {
     id: String(i.id), name: String(i.name), cat: String(i.cat),
     stores: (Array.isArray(i.stores) ? i.stores : []).map(String).filter(x => sids.has(x)),
     once: !!i.once, look: !!i.look && !i.done, lookNote: String(i.lookNote || ''), done: !!i.done, doneAt: +i.doneAt || 0, addedAt: +i.addedAt || 0
@@ -390,9 +478,11 @@ const store = id => state.stores.find(s => s.id === id);
 const snapshot = () => JSON.stringify(state);
 function restore(snap) { state = clean(JSON.parse(snap)); commit(); }
 
-function visibleIn(i, s, only) { return s === 'all' || i.stores.includes(s) || (!only && i.stores.length === 0); }
+// A store view leaves out what that store doesn't sell (notAt), even items you can buy anywhere.
+function visibleIn(i, s, only) { return s === 'all' || ((i.stores.includes(s) || (!only && i.stores.length === 0)) && !(i.notAt && i.notAt.includes(s))); }
 const visible = i => visibleIn(i, ui.store, ui.only);
-const toBuy = i => !i.done && !i.look;
+// Items in an online cart are still on the list but not counted as to buy.
+const toBuy = i => !i.done && !i.look && !i.cart;
 const needIn = cid => state.items.filter(i => i.cat === cid && toBuy(i) && visible(i)).length;
 // Lookout items: things you might not find. Their stores mean "maybe at" (none = anywhere). They have their own folded section, not a place in the categories or counts.
 const lookHere = () => state.items.filter(i => i.look && visible(i) && (ui.view !== 'tabs' || i.cat === ui.tab));
@@ -488,7 +578,7 @@ function homeAddrFrom(v) {
   if (!/:\d+$/.test(v.replace(/^https?:\/\//i, ''))) v += ':8766';
   return v;
 }
-function busyEditing() { return !!(drag || ui.line || ui.opts || ui.renaming || ui.editStore); }
+function busyEditing() { return !!(drag || ui.line || ui.opts || ui.renaming || ui.editStore || ui.sheet); }
 function adoptHome(d) {
   if (!d || (+d.savedAt || 0) <= (state.savedAt || 0) || busyEditing()) return false;
   try { state = clean(d); saveLocal(); render(); return true; } catch (e) { return false; }
@@ -559,6 +649,7 @@ function render() {
   renderList();
   if (!resultsEl.hidden) renderResults();
   if (!menuEl.hidden && menuMode === 'main') renderMenu();
+  if (ui.sheet && !sheetEl.contains(document.activeElement)) renderSheet();
   saveUI();
 }
 
@@ -583,7 +674,7 @@ function renderTop() {
       ? `<input id="storeName" class="sb-input" value="${esc(s.name)}" aria-label="Store name" enterkeyhint="done" autocomplete="off"><button class="btn" data-sb="save">Done</button><button class="btn danger" data-sb="delete">Delete</button>` +
         (s.order ? `<span class="sb-order">${esc(s.name)} has its own category order.</span><button class="btn" data-sb="reset-order">Use main order</button>`
           : `<span class="sb-order">Drag categories while ${esc(s.name)} is selected to give it its own order.</span>`)
-      : `<button class="sb-toggle" data-sb="only" role="switch" aria-checked="${!!ui.only}"><span class="switch"><span class="knob"></span></span><span>Hide items I can buy anywhere</span></button><button class="icon-btn sm" data-sb="edit" aria-label="Rename or delete ${esc(s.name)}" title="Rename or delete store">${I.pencil}</button>`;
+      : `<button class="sb-toggle" data-sb="only" role="switch" aria-checked="${!!ui.only}"><span class="switch"><span class="knob"></span></span><span>Hide items I can buy anywhere</span></button><button class="btn" data-sb="send" aria-label="Send the ${esc(s.name)} list to an online order">Send list</button><button class="icon-btn sm" data-sb="edit" aria-label="Rename or delete ${esc(s.name)}" title="Rename or delete store">${I.pencil}</button>`;
   }
 
   // Tabs: All (the whole list) plus one per category.
@@ -603,7 +694,9 @@ function renderTop() {
 
 const tidy = v => String(v).replace(/\s+/g, ' ').trim();
 function rowHTML(it) {
-  const tags = it.stores.filter(s => s !== ui.store).map(store).filter(Boolean)
+  const cs = it.cart && store(it.cart.s);
+  const tags = (cs ? `<span class="tag cart" style="--c:var(--st${cs.color})">${ui.store === cs.id ? 'In cart' : 'In cart · ' + esc(cs.name)}</span>` : '') +
+    it.stores.filter(s => s !== ui.store && !(cs && s === cs.id)).map(store).filter(Boolean)
     .map(s => `<span class="tag" style="--c:var(--st${s.color})">${esc(s.name)}</span>`).join('') +
     (it.once ? '<span class="tag once">One-off</span>' : '') +
     (it.look && !it.stores.length && ui.store !== 'all' ? '<span class="tag any">Anywhere</span>' : '');
@@ -614,7 +707,33 @@ function rowHTML(it) {
     return `<div class="item line-row${it.done ? ' done' : ''}" data-id="${it.id}">${grip}${check}<form class="line-form" data-lineform><input class="line-in" id="line-in" value="${esc(it.name)}" aria-label="Item name" enterkeyhint="${it.done ? 'done' : 'next'}" autocomplete="off" autocapitalize="sentences"></form>${kebab}</div>`;
   }
   const lnote = it.look && it.lookNote ? `<span class="lnote">${esc(it.lookNote)}</span>` : '';
-  return `<div class="item${it.done ? ' done' : ''}${ui.opts === it.id ? ' has-opts' : ''}" data-id="${it.id}">${grip}${check}<span class="name" data-act="edit">${esc(it.name)}${lnote}</span>${tags ? `<span class="tags">${tags}</span>` : ''}${kebab}</div>`;
+  // In a store view, the usual product there shows under the name, so you know which one to grab.
+  const u = !it.done && ui.store !== 'all' && usualAt(it, ui.store);
+  const usual = u && u.product ? `<span class="usual">${esc(productText(u))}</span>` : '';
+  return `<div class="item${it.done ? ' done' : ''}${it.cart ? ' incart' : ''}${ui.opts === it.id ? ' has-opts' : ''}" data-id="${it.id}">${grip}${check}<span class="name" data-act="edit">${esc(it.name)}${lnote}${usual}</span>${tags ? `<span class="tags">${tags}</span>` : ''}${kebab}</div>`;
+}
+const usualAt = (it, sid) => (it.usual && it.usual[sid]) || null;
+const productText = u => u.product + (u.size ? ', ' + u.size : '');
+const matchName = m => (MATCH.find(x => x[0] === m) || MATCH[1])[1];
+// One line about what you like: "Kirkland, Mt. Comfort · Organic · whole bean".
+function prefText(p) {
+  if (!p) return '';
+  const bits = [];
+  if (p.brands && p.brands.length) bits.push(p.brands.join(', '));
+  if (p.must && p.must.length) bits.push(p.must.map(m => (MUSTS.find(x => x[0] === m) || [m, m])[1]).join(', '));
+  if (p.note) bits.push(p.note);
+  if (p.avoid) bits.push('not ' + p.avoid);
+  return bits.join(' · ');
+}
+const usualsOf = it => cleanUsual(it.usual, new Set(state.stores.map(s => s.id))) || {};
+const hasPrefs = it => !!(cleanPref(it.pref) || Object.keys(usualsOf(it)).length);
+// The short version on the item's ⋮: what you like, else your usual products.
+function prefsLine(it) {
+  const p = prefText(cleanPref(it.pref));
+  if (p) return p;
+  const us = usualsOf(it);
+  return Object.keys(us).map(sid => { const s = store(sid), u = us[sid]; return s ? s.name + ': ' + (u.product || 'any brand') : ''; }).filter(Boolean)
+    .join(' · ') || 'Brands, organic, your usual…';
 }
 function optsHTML(it) {
   const none = it.stores.length === 0;
@@ -634,6 +753,9 @@ function optsHTML(it) {
       <button class="sopt${it.once ? ' on' : ''}" data-once="1" aria-pressed="${it.once}">Remove (one-off)</button>
     </div>
     ${others.length ? `<div class="where" role="group" aria-label="Move to"><span class="lbl">Move to</span>${others.map(c => `<button class="sopt" data-move="${c.id}">${esc(c.name)}</button>`).join('')}</div>` : ''}
+    <div class="where"><span class="lbl">Preferences</span><button class="sopt pref-btn" data-act="prefs">${hasPrefs(it) ? esc(prefsLine(it)) : 'Brands, organic, your usual…'}</button></div>
+    ${it.cart && store(it.cart.s) ? `<div class="where"><span class="lbl">In your ${esc(store(it.cart.s).name)} cart</span><button class="sopt" data-act="uncart">Not in cart</button></div>` : ''}
+    ${(it.notAt || []).map(store).filter(Boolean).map(s => `<div class="where"><span class="lbl">Not sold at ${esc(s.name)}</span><button class="sopt" data-sold="${s.id}">Sold there after all</button></div>`).join('')}
     <div class="edit-row"><button class="btn danger" data-act="del-item">Delete</button><button class="btn primary" data-act="opts-done">Done</button></div>
   </div>`;
 }
@@ -647,6 +769,7 @@ function catHTML(c, mode) {
   const ok = i => i.cat === c.id && !i.look && visible(i);
   const solo = mode !== 'list';
   const need = state.items.filter(i => ok(i) && !i.done);
+  const needN = need.filter(i => !i.cart).length;
   const done = state.items.filter(i => ok(i) && i.done).sort((a, b) => b.doneAt - a.doneAt);
   const folded = !solo && !!ui.collapsed[c.id];
   const openDone = !!ui.openDone[c.id];
@@ -661,7 +784,7 @@ function catHTML(c, mode) {
   if (writing && !placed) needHTML += lineHTML(c);
   const head = renaming
     ? `<input class="cname-in" id="rename-${c.id}" value="${esc(c.name)}" aria-label="Category name" enterkeyhint="done" autocomplete="off"><button class="icon-btn danger" data-act="del-cat" aria-label="Delete ${esc(c.name)}" title="Delete category">${I.trash}</button><button class="btn primary" data-act="rename-done">Done</button>`
-    : `<button class="cname" data-act="rename" title="Rename">${esc(c.name)}</button>${need.length ? `<span class="count">${need.length}</span>` : ''}<span class="sp"></span>` +
+    : `<button class="cname" data-act="rename" title="Rename">${esc(c.name)}</button>${needN ? `<span class="count">${needN}</span>` : ''}<span class="sp"></span>` +
       (solo ? '' : `<button class="icon-btn fold" data-act="fold" aria-expanded="${!folded}" aria-label="${folded ? 'Expand' : 'Collapse'} ${esc(c.name)}">${I.chev}</button>`);
   return `<section class="cat${folded ? ' folded' : ''}${mode === 'solo' ? ' solo' : ''}" data-cat="${c.id}">
     <div class="cat-h${renaming ? ' renaming' : ''}">${solo ? '' : `<span class="grip" data-grip="cat" aria-hidden="true">${I.grip}</span>`}${head}</div>
@@ -710,7 +833,7 @@ function emptyHTML() {
 }
 
 function renderList() {
-  let h = ui.hint ? tipsHTML() : '';
+  let h = askHTML() + (ui.hint ? tipsHTML() : '');
   if (ui.view === 'tabs') {
     const c = cat(ui.tab);
     h += c ? `<div id="cats">${catHTML(c, 'solo')}</div>` : emptyHTML();
@@ -943,6 +1066,7 @@ function reuse(it, pq, only) {
   const to = storesFor(pq), was = it.stores, back = it.done, here = covers(it, pq);
   if (!inStores(it, pq)) it.stores = sortStores(only ? to : was.concat(to));
   it.done = false; it.doneAt = 0; it.look = pq.look;
+  if (it.look) delete it.cart;
   if (it.look) { ui.lookOpen = true; return {msg: `${here ? 'Already keeping' : 'Keeping'} an eye out for ${it.name}${it.stores.length ? `, maybe at ${storeTxt(it.stores, 'or')}` : ''}`, changed: !here}; }
   const msg = only && !here ? (back ? `${it.name} is back, on ${listTxt(to)} only` : `${it.name} moved from ${storeTxt(was)} to ${storeTxt(to)}`)
     : `${it.name} is ${back ? 'back' : here ? 'already' : 'now'} on ${listTxt(it.stores)}${inCat(it)}`;
@@ -1150,14 +1274,29 @@ function toggleCheck(id, row) {
       note(`Checked off ${it.name}. One-offs aren't kept.`, 'Undo', () => restore(snap));
       return;
     }
-    it.done = to; it.doneAt = to ? Date.now() : 0; commit();
+    if (to) markBought(it, it.cart ? it.cart.s : ui.store);
+    else { unmarkBought(it); it.done = false; it.doneAt = 0; }
+    commit();
   }, reduced || !row ? 0 : 200);
+}
+// Checking off records when (and, if known, where) it was bought: the history suggestions and prices build on.
+function markBought(it, sid) {
+  const now = Date.now();
+  it.done = true; it.doneAt = now;
+  it.buys = (it.buys || []).concat({at: now, s: sid && sid !== 'all' && store(sid) ? sid : ''}).slice(-30);
+  delete it.cart;
+}
+// Unchecking right after checking off was a slip: forget that purchase.
+function unmarkBought(it) {
+  const b = it.buys && it.buys[it.buys.length - 1];
+  if (b && it.doneAt && Math.abs(b.at - it.doneAt) < 2000) it.buys.pop();
+  if (it.buys && !it.buys.length) delete it.buys;
 }
 // Checking off a lookout item means you found it. It becomes a normal checked-off item, and you can save the store you're in as where it's sold.
 function foundIt(it) {
   const snap = snapshot(), undo = () => restore(snap), here = store(ui.store);
   if (it.once) state.items = state.items.filter(i => i.id !== it.id);
-  else { it.look = false; it.done = true; it.doneAt = Date.now(); }
+  else { it.look = false; markBought(it, ui.store); }
   commit();
   if (it.once) return note(`Found ${it.name}! One-offs aren't kept.`, 'Undo', undo);
   if (here && !(it.stores.length === 1 && it.stores[0] === here.id)) {
@@ -1478,7 +1617,7 @@ listEl.addEventListener('click', e => {
     const it = hostItem, to = lk.dataset.look === '1';
     if (to === it.look) return;
     it.look = to;
-    if (to) { it.done = false; it.doneAt = 0; ui.lookOpen = true; } else ui.collapsed[it.cat] = false;
+    if (to) { it.done = false; it.doneAt = 0; delete it.cart; ui.lookOpen = true; } else ui.collapsed[it.cat] = false;
     commit();
     note(to ? `Keeping an eye out for ${it.name}` : `${it.name} is back on your list`);
     const el = listEl.querySelector(`.item[data-id="${it.id}"]`);
@@ -1501,6 +1640,14 @@ listEl.addEventListener('click', e => {
     return;
   }
   if (hostItem && mv) return moveItem(hostItem.id, mv.dataset.move);
+  const sold = e.target.closest('[data-sold]');
+  if (hostItem && sold) {
+    hostItem.notAt = (hostItem.notAt || []).filter(x => x !== sold.dataset.sold);
+    if (!hostItem.notAt.length) delete hostItem.notAt;
+    return commit();
+  }
+  const ab = e.target.closest('.ask button');
+  if (ab) return askAct(ab);
   const fb = e.target.closest('.linecard [data-found]');
   if (fb) return lineFoundAct(fb.dataset.found);
   const a = e.target.closest('[data-act]');
@@ -1523,6 +1670,8 @@ listEl.addEventListener('click', e => {
     case 'add-cat': addCat(); break;
     case 'look-fold': ui.lookOpen = !ui.lookOpen; render(); break;
     case 'tips-x': ui.hint = false; render(); break;
+    case 'prefs': openSheet({kind: 'prefs', id: iid}); break;
+    case 'uncart': { const it = item(iid); if (it) { delete it.cart; commit(); note(`${it.name} is back on your list`); } break; }
   }
 });
 listEl.addEventListener('keydown', e => {
@@ -1580,7 +1729,12 @@ function deleteStore(id) {
   if (!s) return;
   const snap = snapshot();
   state.stores = state.stores.filter(x => x.id !== id);
-  state.items.forEach(i => { i.stores = i.stores.filter(x => x !== id); });
+  state.items.forEach(i => {
+    i.stores = i.stores.filter(x => x !== id);
+    if (i.cart && i.cart.s === id) delete i.cart;
+    if (i.usual) delete i.usual[id];
+    if (i.notAt) i.notAt = i.notAt.filter(x => x !== id);
+  });
   ui.editStore = false; ui.store = 'all'; ui.only = false;
   commit();
   note(`Deleted ${s.name}`, 'Undo', () => { ui.store = id; restore(snap); });
@@ -1616,6 +1770,7 @@ storebarEl.addEventListener('click', e => {
   const b = e.target.closest('[data-sb]');
   if (!b) return;
   if (b.dataset.sb === 'only') { ui.only = !ui.only; render(); }
+  else if (b.dataset.sb === 'send') openSheet({kind: 'send', s: ui.store, off: []});
   else if (b.dataset.sb === 'edit') { ui.editStore = true; renderTop(); const inp = $('storeName'); if (inp) { inp.focus(); inp.select(); } }
   else if (b.dataset.sb === 'save') finishStoreEdit(true);
   else if (b.dataset.sb === 'delete') deleteStore(ui.store);
@@ -1643,6 +1798,284 @@ tabsEl.addEventListener('click', e => {
   const seq = ['all'].concat(visibleCats().map(c => c.id));
   showTab(id, Math.sign(seq.indexOf(id) - seq.indexOf(cur)));
 });
+
+/* ---------- online orders: "In cart", and "did it go through?" (SHOPPING.md, sections 3–4) ---------- */
+const pageStart = Date.now();
+let leftAt = 0;              // when the app last went to the background
+const askLater = {};         // store id → when you answered "Not yet"
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') leftAt = Date.now();
+  else if (state.items.some(i => i.cart)) render();
+});
+function cartGroups() {
+  const g = new Map();
+  for (const it of state.items) {
+    if (!it.cart || it.done || it.look || !store(it.cart.s)) continue;
+    const x = g.get(it.cart.s) || {s: it.cart.s, items: [], at: 0};
+    x.items.push(it); x.at = Math.max(x.at, it.cart.at); g.set(it.cart.s, x);
+  }
+  return [...g.values()];
+}
+// Ask once you've been away from the app since sending (you were off placing the order), or after a while.
+// "Not yet" waits until the next time you come back.
+function dueToAsk(g) {
+  if (askLater[g.s]) return leftAt > askLater[g.s];
+  return pageStart > g.at || leftAt > g.at || Date.now() - g.at > 20 * 60e3;
+}
+function askHTML() {
+  const g = cartGroups().find(dueToAsk);
+  if (!g) return '';
+  const s = store(g.s), n = g.items.length;
+  if (ui.ask && ui.ask.s === g.s) {
+    return `<section class="ask" style="--c:var(--st${s.color})" data-ask="${g.s}">
+      <div class="ask-t">What didn't come?</div>
+      <div class="ask-s">Tap what was missing. It goes back on your list, and the rest gets checked off.</div>
+      <div class="where">${g.items.map(i => { const on = ui.ask.miss.includes(i.id); return `<button class="sopt${on ? ' on' : ''}" data-miss="${i.id}" aria-pressed="${on}">${esc(i.name)}</button>`; }).join('')}</div>
+      <div class="ask-b"><button class="btn primary" data-ask-act="some-done">Done</button><button class="btn" data-ask-act="cancel">Back</button></div>
+    </section>`;
+  }
+  const peek = g.items.slice(0, 4).map(i => i.name).join(', ') + (n > 4 ? ` and ${n - 4} more` : '');
+  return `<section class="ask" style="--c:var(--st${s.color})" data-ask="${g.s}">
+    <div class="ask-t">Did your ${esc(s.name)} order go through?</div>
+    <div class="ask-s">${n} item${n === 1 ? '' : 's'} in your cart: ${esc(peek)}</div>
+    <div class="ask-b"><button class="btn primary" data-ask-act="yes">Yes, all of it</button><button class="btn" data-ask-act="some">Some were missing</button><button class="btn" data-ask-act="later">Not yet</button></div>
+  </section>`;
+}
+function askAct(b) {
+  const box = b.closest('[data-ask]'), sid = box && box.dataset.ask;
+  if (!sid) return;
+  if (b.dataset.miss) {
+    const m = ui.ask ? ui.ask.miss : [], k = m.indexOf(b.dataset.miss);
+    if (k < 0) m.push(b.dataset.miss); else m.splice(k, 1);
+    return renderList();
+  }
+  const act = b.dataset.askAct;
+  if (act === 'yes') finishOrder(sid, []);
+  else if (act === 'some') { ui.ask = {s: sid, miss: []}; renderList(); }
+  else if (act === 'some-done') finishOrder(sid, ui.ask ? ui.ask.miss : []);
+  else if (act === 'cancel') { ui.ask = null; renderList(); }
+  else if (act === 'later') { askLater[sid] = Date.now(); ui.ask = null; renderList(); }
+}
+// Everything that arrived is checked off (bought at that store); what was missing goes back on the list.
+function finishOrder(sid, missing) {
+  const snap = snapshot(), s = store(sid);
+  let got = 0, back = 0;
+  for (const it of state.items.slice()) {
+    if (!it.cart || it.cart.s !== sid) continue;
+    if (missing.includes(it.id)) { delete it.cart; back++; continue; }
+    got++;
+    if (it.once) state.items = state.items.filter(i => i.id !== it.id);
+    else markBought(it, sid);
+  }
+  ui.ask = null; delete askLater[sid];
+  commit();
+  note(back ? `Checked off ${got}. ${back} back on your list.` : `Checked off ${got} item${got === 1 ? '' : 's'} from ${s ? s.name : 'your order'}.`, 'Undo', () => restore(snap));
+}
+
+/* ---------- full-screen sheets: an item's preferences, and getting a store's list ready to send ---------- */
+let lastSheet = null;
+function openSheet(sh) {
+  closeSearch(); finishLine(true); finishRename(true); ui.opts = null; menuEl.hidden = true;
+  ui.sheet = sh; lastSheet = null;
+  render(); renderSheet();
+}
+function closeSheet() {
+  const sh = ui.sheet;
+  if (!sh) return;
+  if (sh.kind === 'prefs') tidyPrefs(item(sh.id));
+  ui.sheet = sh.back || null; lastSheet = null;
+  if (document.activeElement && sheetEl.contains(document.activeElement)) document.activeElement.blur();
+  renderSheet();
+  commit();
+}
+// Drops empty fields once you're done editing, so the saved list stays small.
+function tidyPrefs(it) {
+  if (!it) return;
+  const p = cleanPref(it.pref); if (p) it.pref = p; else delete it.pref;
+  const u = cleanUsual(it.usual, new Set(state.stores.map(s => s.id))); if (u) it.usual = u; else delete it.usual;
+}
+function renderSheet() {
+  const sh = ui.sheet;
+  if (!sh) { sheetEl.hidden = true; sheetEl.innerHTML = ''; appEl.classList.remove('sheeting'); return; }
+  const old = sheetEl.querySelector('.sh-body'), top = old && lastSheet === sh ? old.scrollTop : 0;
+  const html = sh.kind === 'prefs' ? prefsSheetHTML(sh) : sendSheetHTML(sh);
+  if (!html) { ui.sheet = null; return renderSheet(); }
+  sheetEl.innerHTML = html;
+  sheetEl.hidden = false; appEl.classList.add('sheeting');
+  const body = sheetEl.querySelector('.sh-body'); if (body) body.scrollTop = top;
+  lastSheet = sh;
+}
+const blankUsual = () => ({product: '', size: '', ref: '', match: 'brand'});
+const blankPref = () => ({brands: [], must: [], avoid: '', note: ''});
+
+function prefsSheetHTML(sh) {
+  const it = item(sh.id);
+  if (!it) return '';
+  const p = it.pref || {}, must = p.must || [];
+  // One card per store where it's bought (every store for an Anywhere item), except stores that don't sell it.
+  const sids = (it.stores.length ? it.stores : state.stores.map(s => s.id)).filter(id => store(id) && !(it.notAt || []).includes(id));
+  const card = sid => {
+    const s = store(sid), u = (it.usual && it.usual[sid]) || {}, m = u.match || 'brand';
+    return `<div class="sh-card" data-usual="${sid}">
+      <div class="sh-card-h" style="--c:var(--st${s.color})"><i class="dot"></i>${esc(s.name)}</div>
+      <div class="fld2">
+        <label class="fld"><span>Product</span><input data-uf="product" value="${esc(u.product || '')}" placeholder="Brand and name" autocomplete="off" autocapitalize="words" enterkeyhint="next"></label>
+        <label class="fld"><span>Size</span><input data-uf="size" value="${esc(u.size || '')}" placeholder="e.g. 2 lb" autocomplete="off" enterkeyhint="next"></label>
+      </div>
+      <div class="where" role="group" aria-label="How strict at ${esc(s.name)}">${MATCH.map(([id, name]) => `<button class="sopt${m === id ? ' on' : ''}" data-um="${id}" aria-pressed="${m === id}" style="--c:var(--st${s.color})">${name}</button>`).join('')}</div>
+      <div class="sh-p" style="margin:0">${esc(MATCH.find(x => x[0] === m)[2])}</div>
+      <label class="fld"><span>The store's product number or link (optional)</span><input data-uf="ref" value="${esc(u.ref || '')}" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"></label>
+    </div>`;
+  };
+  return `<div class="sh-top"><button class="icon-btn lg" data-sh="close" aria-label="${sh.back ? 'Back to sending' : 'Close preferences'}">${I.back}</button><div class="sh-t">${esc(it.name)}<small>Preferences</small></div></div>
+  <div class="sh-body">
+    <div class="sh-h">What I like, at any store</div>
+    <div class="sh-card">
+      <label class="fld"><span>Brands, best first</span><input data-pf="brands" value="${esc((p.brands || []).join(', '))}" placeholder="Separate with commas" autocomplete="off" autocapitalize="words" enterkeyhint="next"></label>
+      <div class="fld"><span>Must be</span><div class="where" role="group" aria-label="Must be">${MUSTS.map(([id, name]) => { const on = must.includes(id); return `<button class="sopt${on ? ' on' : ''}" data-must="${id}" aria-pressed="${on}">${name}</button>`; }).join('')}</div></div>
+      <label class="fld"><span>Note</span><input data-pf="note" value="${esc(p.note || '')}" placeholder="e.g. whole bean, medium roast" autocomplete="off" autocapitalize="sentences" enterkeyhint="next"></label>
+      <label class="fld"><span>Avoid</span><input data-pf="avoid" value="${esc(p.avoid || '')}" placeholder="Brands or ingredients" autocomplete="off" autocapitalize="sentences" enterkeyhint="next"></label>
+    </div>
+    ${sids.length ? `<div class="sh-h">My usual at each store</div><p class="sh-p">Sending a list uses these first. Leave a store blank and it picks by what you like above.</p>${sids.map(card).join('')}` : ''}
+  </div>
+  <div class="sh-foot"><button class="btn primary" data-sh="close">Done</button></div>`;
+}
+
+// What goes to a store: still to buy there and not already in an online cart.
+const sendItems = sid => state.items.filter(i => !i.done && !i.look && !i.cart && visibleIn(i, sid, ui.only && ui.store === sid));
+const notSoldItems = sid => state.items.filter(i => !i.done && !i.look && !i.cart && (i.notAt || []).includes(sid));
+// The line under each item: the usual product there, else what you like, else "New".
+function wantText(it, sid) {
+  const u = usualAt(it, sid), p = prefText(cleanPref(it.pref));
+  if (u && u.product) return esc(productText(u)) + ' · ' + matchName(u.match);
+  if (u && u.match === 'similar') return p ? esc(p) + ' · or similar' : 'Any brand is fine';
+  if (p) return esc(p);
+  return '<span class="new-b">New</span>No preference yet';
+}
+function sendSheetHTML(sh) {
+  const s = store(sh.s);
+  if (!s) return '';
+  const items = sendItems(sh.s), not = notSoldItems(sh.s);
+  const inCart = state.items.filter(i => i.cart && i.cart.s === sh.s && !i.done).length;
+  const n = items.filter(i => !sh.off.includes(i.id)).length;
+  const row = it => {
+    const on = !sh.off.includes(it.id);
+    return `<div class="srow${on ? ' on' : ''}" data-sid="${it.id}">
+      <button class="check" data-send-tog role="checkbox" aria-checked="${on}" aria-label="Send ${esc(it.name)}">${BOX}</button>
+      <button class="srow-m" data-send-prefs aria-label="Preferences for ${esc(it.name)}"><span class="srow-n">${esc(it.name)}</span><span class="srow-p">${wantText(it, sh.s)}</span></button>
+      <button class="link" data-send-not>Not sold here</button>
+    </div>`;
+  };
+  const sub = (items.length ? `${n} of ${items.length} item${items.length === 1 ? '' : 's'}` : 'Nothing to send') + (inCart ? ` · ${inCart} already in your cart` : '');
+  return `<div class="sh-top"><button class="icon-btn lg" data-sh="close" aria-label="Close">${I.back}</button><div class="sh-t">Send to ${esc(s.name)}<small>${sub}</small></div></div>
+  <div class="sh-body">
+    ${sh.copyText ? `<div class="sh-card"><div class="sh-p" style="margin:0">Copying was blocked here. Select all of this and copy it.</div><textarea id="sendText" class="m-in" rows="6" readonly aria-label="List to copy">${esc(sh.copyText)}</textarea></div>` : ''}
+    ${items.length ? `<p class="sh-p">Tap an item to say which product you like there. Uncheck what you'll get somewhere else.</p>${items.map(row).join('')}`
+      : `<p class="sh-p">Everything for ${esc(s.name)} is checked off or already in your cart.</p>`}
+    ${not.length ? `<div class="sh-h">Not sold at ${esc(s.name)}</div>${not.map(it => `<div class="srow" data-sid="${it.id}"><span class="check" aria-hidden="true"></span><span class="srow-m"><span class="srow-n">${esc(it.name)}</span><span class="srow-p">${it.stores.length ? 'On your ' + esc(storeTxt(it.stores)) + ' list' : 'Buy it anywhere else'}</span></span><button class="link" data-send-sold>Sold here after all</button></div>`).join('')}` : ''}
+    ${items.length ? `<p class="sh-p" style="margin-top:16px">Copy the list into your ${esc(s.name)} order or your AI assistant. Then mark it as in your cart, and the app will ask later whether everything came.</p>` : ''}
+  </div>
+  <div class="sh-foot"><button class="btn" data-send="copy"${n ? '' : ' disabled'}>Copy list</button><button class="btn primary" data-send="cart"${n ? '' : ' disabled'}>Mark ${n} as in cart</button></div>`;
+}
+// Plain text for an order or an assistant: each item with the usual product, or what you like.
+function sendText(sid, items) {
+  const s = store(sid);
+  return s.name + ' list\n' + items.map(it => {
+    const u = usualAt(it, sid), p = prefText(cleanPref(it.pref)), bits = [];
+    if (u && u.product) bits.push(productText(u) + (u.match === 'exact' ? ' (only this one)' : u.match === 'similar' ? ' (or similar)' : ' (or same brand)'));
+    else if (u && u.match === 'similar') bits.push(p ? p + ' (or similar)' : 'any brand');
+    if (p && !(u && (u.product || u.match === 'similar'))) bits.push(p);
+    if (u && u.ref) bits.push(u.ref);
+    return '- ' + it.name + (bits.length ? ': ' + bits.join('; ') : '');
+  }).join('\n');
+}
+
+sheetEl.addEventListener('click', e => {
+  const b = e.target.closest('button'), sh = ui.sheet;
+  if (!b || !sh) return;
+  if (b.dataset.sh === 'close') return closeSheet();
+  if (sh.kind === 'prefs') {
+    const it = item(sh.id);
+    if (!it) return closeSheet();
+    if (b.dataset.must) {
+      const p = it.pref || (it.pref = blankPref()), m = p.must || (p.must = []), k = m.indexOf(b.dataset.must);
+      if (k < 0) m.push(b.dataset.must); else m.splice(k, 1);
+    } else if (b.dataset.um) {
+      const sid = b.closest('[data-usual]').dataset.usual, us = it.usual || (it.usual = {});
+      (us[sid] || (us[sid] = blankUsual())).match = b.dataset.um;
+    } else return;
+    persist(); renderSheet();
+    return;
+  }
+  const r = b.closest('[data-sid]'), it = r && item(r.dataset.sid);
+  if (b.hasAttribute('data-send-tog') && it) {
+    const k = sh.off.indexOf(it.id);
+    if (k < 0) sh.off.push(it.id); else sh.off.splice(k, 1);
+    return renderSheet();
+  }
+  if (b.hasAttribute('data-send-prefs') && it) { ui.sheet = {kind: 'prefs', id: it.id, back: sh}; lastSheet = null; return renderSheet(); }
+  if (b.hasAttribute('data-send-not') && it) {
+    const snap = snapshot(), s = store(sh.s);
+    it.notAt = sortStores((it.notAt || []).concat(sh.s));
+    it.stores = it.stores.filter(x => x !== sh.s);
+    persist(); renderSheet();
+    return note(`${it.name} won't be sent to ${s.name} again.`, 'Undo', () => restore(snap));
+  }
+  if (b.hasAttribute('data-send-sold') && it) {
+    it.notAt = (it.notAt || []).filter(x => x !== sh.s);
+    if (!it.notAt.length) delete it.notAt;
+    persist(); return renderSheet();
+  }
+  const items = sendItems(sh.s).filter(i => !sh.off.includes(i.id));
+  if (!items.length) return;
+  if (b.dataset.send === 'copy') {
+    const text = sendText(sh.s, items);
+    let p;
+    try { p = navigator.clipboard.writeText(text); } catch (err) { p = Promise.reject(err); }
+    p.then(() => note(`Copied ${items.length} item${items.length === 1 ? '' : 's'}. Paste it into your order or your assistant.`),
+           () => { sh.copyText = text; renderSheet(); const t = $('sendText'); if (t) { t.focus(); t.select(); } });
+    return;
+  }
+  if (b.dataset.send === 'cart') {
+    const snap = snapshot(), now = Date.now(), s = store(sh.s);
+    items.forEach(i => { i.cart = {s: sh.s, at: now}; });
+    ui.sheet = null;
+    renderSheet(); commit();
+    note(`${items.length} item${items.length === 1 ? '' : 's'} marked as in your ${s.name} cart.`, 'Undo', () => restore(snap));
+  }
+});
+// Preferences save as you type.
+sheetEl.addEventListener('input', e => {
+  const t = e.target, sh = ui.sheet, it = sh && sh.kind === 'prefs' && item(sh.id);
+  if (!it) return;
+  if (t.dataset.pf) {
+    const p = it.pref || (it.pref = blankPref());
+    if (t.dataset.pf === 'brands') p.brands = t.value.split(',').map(txt).filter(Boolean);
+    else p[t.dataset.pf] = txt(t.value);
+  } else if (t.dataset.uf) {
+    const sid = t.closest('[data-usual]').dataset.usual, us = it.usual || (it.usual = {});
+    (us[sid] || (us[sid] = blankUsual()))[t.dataset.uf] = txt(t.value);
+  } else return;
+  persist();
+});
+sheetEl.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.preventDefault(); return closeSheet(); }
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+    e.preventDefault();
+    const ins = [...sheetEl.querySelectorAll('input')], k = ins.indexOf(e.target);
+    if (ins[k + 1]) ins[k + 1].focus(); else e.target.blur();
+  }
+});
+
+// The phone's back button: close the topmost thing that's open. Returns false when nothing was, so the app can close.
+window.aisleBack = () => {
+  if (ui.sheet) { closeSheet(); return true; }
+  if (!menuEl.hidden) { menuEl.hidden = true; menuMode = 'main'; return true; }
+  if (!resultsEl.hidden) { closeSearch(); return true; }
+  if (ui.opts) { ui.opts = null; render(); return true; }
+  if (ui.ask) { ui.ask = null; renderList(); return true; }
+  return false;
+};
 
 /* ---------- menu, backup, snackbar ---------- */
 function note(msg, action, fn) {
@@ -1905,7 +2338,7 @@ function dropItem() {
   const z0 = drag.ph.parentElement;
   if (drag.lookFold || (!drag.tab && !drag.foldCat && z0 && z0.dataset.zone === 'look')) {
     if (it.look) return false;
-    it.look = true; it.done = false; it.doneAt = 0;
+    it.look = true; it.done = false; it.doneAt = 0; delete it.cart;
     return true;
   }
   if (drag.tab) {
@@ -1924,7 +2357,7 @@ function dropItem() {
   const arr = state.items;
   arr.splice(arr.indexOf(it), 1);
   it.cat = cid; it.look = false;
-  if (done !== it.done) { it.done = done; it.doneAt = done ? Date.now() : 0; }
+  if (done !== it.done) { if (done) markBought(it, it.cart ? it.cart.s : ui.store); else { it.done = false; it.doneAt = 0; } }
   let idx = -1;
   if (!done && beforeId) idx = arr.findIndex(i => i.id === beforeId);
   else if (!done && afterId) { idx = arr.findIndex(i => i.id === afterId); if (idx >= 0) idx++; }
