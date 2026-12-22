@@ -616,7 +616,7 @@ function optsHTML(it) {
 }
 function itemHTML(it) { return rowHTML(it) + (ui.opts === it.id ? optsHTML(it) : ''); }
 function lineHTML(c) {
-  return `<div class="item line-row new" data-line>${'<span class="grip" aria-hidden="true"></span>'}<span class="check" aria-hidden="true"><span class="box"></span></span><form class="line-form" data-lineform><input class="line-in" id="line-in" placeholder="New item" aria-label="New item in ${esc(c.name)}" enterkeyhint="next" autocomplete="off" autocapitalize="sentences"></form></div>`;
+  return `<div class="item line-row new" data-line>${'<span class="grip" aria-hidden="true"></span>'}<span class="check" aria-hidden="true"><span class="box"></span></span><form class="line-form" data-lineform><input class="line-in" id="line-in" placeholder="New item" aria-label="New item in ${esc(c.name)}" enterkeyhint="next" autocomplete="off" autocapitalize="sentences"></form><button class="icon-btn kebab" data-act="line-opts" aria-label="Options for the new item" title="Stores, one-off, move, delete">${I.dots}</button></div>`;
 }
 
 // mode: 'list' (the All tab) or 'solo' (a category's own tab)
@@ -1187,16 +1187,17 @@ function editItem(id) {
   ui.line = {mode: 'edit', id};
   render();
 }
-// Leaving a line keeps what you wrote. The same item is used, not doubled; a likely typo is added as written, with a way to swap.
+// Leaving a line keeps what you wrote (L.saved says which item that became). The same item is used, not doubled; a likely typo is added as written, with a way to swap.
 function leaveLine(L, pq) {
   if (!pq.name) return false;
   const snap = snapshot(), {hit, kind} = L.force ? {hit: null} : lookUp(pq);
   if (kind === 'same') {
+    L.saved = hit.id;
     const r = reuseInLine(L, hit, pq);
     if (r.changed) note(r.msg, 'Undo', () => restore(snap)); else note(r.msg, 'Show', () => jumpTo(hit.id));
     return r.changed;
   }
-  addFromLine(L, pq);
+  L.saved = addFromLine(L, pq).id;
   if (hit) note(`Added ${pq.name}. You already have ${hit.name}${hit.done ? ', checked off' : ` on ${listTxt(hit.stores)}`}.`, 'Use that one', () => {
     state = clean(JSON.parse(snap));
     const r = reuseInLine(L, item(hit.id), pq);
@@ -1664,6 +1665,17 @@ window.addEventListener('click', e => {
   // A drag or swipe ends with a pointerup; swallow the click that follows it so it doesn't also tap something.
   if (swallowClick) { swallowClick = false; e.preventDefault(); e.stopPropagation(); return; }
   const t = e.target;
+  // The ⋮ on the line being written: save what's typed and open its options right away.
+  if (ui.line && ui.line.mode === 'new' && t.closest('[data-act="line-opts"]')) {
+    e.preventDefault(); e.stopPropagation();
+    const L = ui.line;
+    saveLineQuiet();
+    ui.opts = L.saved || null;
+    render();
+    const box = listEl.querySelector('.opts');
+    if (box) scrollToEl(box, false); else ui.opts = null;
+    return;
+  }
   if (ui.line && !t.closest('#line-in, .linecard')) finishLine(true);
   if (ui.opts && !t.closest('.opts, .has-opts .kebab')) { ui.opts = null; render(); }
   if (ui.renaming && !t.closest('.cat-h.renaming')) finishRename(true);
