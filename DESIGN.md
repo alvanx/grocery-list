@@ -1,4 +1,4 @@
-# Aisle: grocery list design (v0.5)
+# Aisle: grocery list design (v0.7)
 
 Working name. A compact, Keep-style list built around three fixes:
 
@@ -14,7 +14,8 @@ Clickable prototype: `prototype/aisle.html` (published as a private Claude artif
 |---|---|
 | **Item** | Free text ("Eggs, 24 pack"). Belongs to one category. Either *on the list* or *checked off*. Never "used up": checked-off items wait in their category until you need them again. |
 | **One-off item** | Something you'll buy once ("Birthday candles"). Removed when you check it off (with Undo), so it never clutters your history or search. |
-| **Category** | Your own groups, in your own order. Drag to reorder. Rename by tapping the name. |
+| **Lookout item** | Something you're hunting for and might not find ("Calabrian chili paste"). Lives in a folded **👀 Keep an eye out** section at the bottom, not in the to-buy counts. Its stores mean *maybe at*: a store view only shows lookout items that might be there (or could be anywhere). Optional note ("only if under $8"). Check it off when you find it; inside a store view the app offers to remember that store. |
+| **Category** | Your own groups, in your own order. Drag to reorder. Rename by tapping the name. Items added without one wait in **No category** at the top of the list, which only shows while it holds something. |
 | **Store** | A tag on an item. No tag = **Anywhere** (bananas). One or more tags = only those stores (paper towels → Costco). |
 | **Store view** | Tap a store chip: that store's items **plus** anywhere items. Switch on "Hide items I can buy anywhere" to get a dedicated Costco-only list. |
 | **Store aisle order** | Each store can order the categories its own way (Costco: household first, frozen last). Set it by selecting the store and dragging categories. The main list (All) keeps its own order; a store without one follows the main order. |
@@ -52,7 +53,8 @@ Clickable prototype: `prototype/aisle.html` (published as a private Claude artif
 | Add items | Tap **+ Add item** under a category and type. Enter = next line |
 | Rename an item | Tap its name and type, like editing a note. Enter = new line below it |
 | Erase an item while writing | Clear its text and press Backspace once more (Undo available) |
-| Choose stores, make it a one-off, move it, delete | The item's **⋮** button |
+| Choose stores, make it a one-off or a lookout item, move it, delete | The item's **⋮** button, also on the line you're writing |
+| Start or stop keeping an eye out | Drag an item into or out of **👀 Keep an eye out** |
 | Reorder categories | Drag a category's ⠿ (everything folds to headers while you drag). On All this sets the main order |
 | Set a store's aisle order | Select the store, then drag categories. Undo it from the store's pencil → "Use main order" |
 | Rename / delete category | Tap its name |
@@ -66,7 +68,7 @@ Adding should feel like writing on paper:
 - Every category ends with a faint **+ Add item** line. Tap it and type.
 - **Enter** saves the line and opens the next one right below it, so the keyboard stays up. **Enter on an empty line** finishes.
 - **Backspace on an empty line** jumps back up to the previous item to fix it.
-- Writing a name that's already on file (say "Garlic", checked off last week) puts that item back on the list instead of making a duplicate.
+- Writing something you already have shows it right under the line, with the list it's on (see "Already on a list" below). Enter uses that item instead of making a duplicate.
 - **Paste a list** (from Keep, a note, a text) and every line becomes an item. Bullets and checkboxes are cleaned up. Ticked lines (☑, [x]) come in as checked off.
 - New lines follow the same store rule as everything else: Anywhere on the main list, the store's tag inside a store view.
 
@@ -75,15 +77,36 @@ Adding should feel like writing on paper:
 One box does both jobs:
 
 - **Empty + tapped:** shows *Recently checked off* as one-tap chips.
-- **Typing:** instantly matches every item, on the list or checked off, with its category, stores and when you last checked it off. Tap → it's back on the list. Typos are forgiven ("chkn" finds "Chicken thighs").
-- **New name + Enter:** adds it. The row shows where it will go ("to Produce"); category chips underneath let you pick another with one tap.
-- **Add as a one-off:** a second row under "Add …", one tap.
-- **Shortcuts while typing:** `@costco` marks a store, `@anywhere` clears stores, `@once` makes a one-off.
-- The keyboard stays open, so you can add five things in a row. Pasting a multi-line list here works too.
+- **Typing something new:** the category comes first, then how to add it.
+  1. **Category chips**, with the likely one already filled in. The guess comes from the name, never from the last category you used. No guess means nothing is selected: pick one, or skip it.
+  2. **Add** (also Enter) and **Add as one-off**, side by side. Both say where the item will go ("to Household").
+  3. Below them, quieter: **Might not find it? Keep an eye out**. It uses the same category.
+- **Typing something you have:** says so, and on which list. See the next section.
+- **Similar items** ("milk" when you have "Oat milk") are listed above the categories with their store. They never change what Add does.
+- **What you type stays** until you add it, pick something or clear it. The category chips stand in for the tabs while you type, and switching stores keeps the text.
+- **Shortcuts while typing:** `@costco` marks a store, `@anywhere` clears stores, `@once` makes a one-off, `@lookout` keeps an eye out.
+- The keyboard stays open, so you can add five things in a row. Pasting a multi-line list here works too; each line gets its own guessed category.
+
+## Already on a list
+
+Checked while you type, across all stores, in the box and in the list. It runs on the phone, without AI.
+
+| You type | It says | You can |
+|---|---|---|
+| The same item (also a plural, another word order or pack size) | "Already on your **Costco** list" | see the choices below |
+| A likely typo | "Did you mean Chicken thighs? On your **Costco** list" | the same, or keep what you typed |
+| Something you checked off | "You've bought this before" | Add it back |
+| A lookout item | "You're keeping an eye out for this, maybe at **Aldi**" | Put on list (also Enter), or keep looking |
+
+- **On another store's list:** two equal choices. **Put on both** (also Enter) keeps it on Costco and adds Aldi; checking it off once clears both. **Move to Aldi** takes it off Costco. For checked-off items the second one is **Only Aldi**.
+- **On the list you're looking at:** Show it.
+- Every message afterwards names the list and category, with Undo.
+- A typed word that is a real grocery word is never treated as a typo ("beet" and "beef").
+- Different names for the same thing (scallions and green onions) are not caught. That would need AI, which is undecided because item names would leave the phone.
 
 ## Decisions I made (easy to change)
 
-- **Where new items go:** on the main list (All), new items are **Anywhere**. Inside a store (the Costco chip selected), they're marked **Costco**. The add row always shows this before you add, and you can change it later from the item's ⋮ menu.
+- **Where new items go:** on the main list (All), new items are **Anywhere**. Inside a store (the Costco chip selected), they're marked **Costco**. The add buttons always show this before you add, and you can change it later from the item's ⋮ menu.
 - Checked-off items sort most recent first.
 - Empty categories are hidden inside store views (less clutter), shown in All.
 - In the prototype the bar is at the top so the phone keyboard can't cover it. The Android app can dock it at the bottom for thumbs.
@@ -94,8 +117,9 @@ Prices, quantity fields (type "x2" in the name), sharing between people, multipl
 
 ## Saving
 
-- **Prototype:** saved in the browser, and privately to your Claude account when opened on claude.ai (follows you between phone and computer). Menu → *Copy backup* gives you a text copy.
-- **Android app:** an on-device database. No account, no internet, nothing leaves the phone. Keeps *Copy backup / Restore* so you can move phones.
+- **Prototype:** saved in the browser, and privately to your Claude account when opened on claude.ai (follows you between phone and computer). Menu → *Create backup* copies the list as text to paste somewhere safe.
+- **Android app:** saved on the phone. Optionally syncs with the home computer (mini PC) over home Wi-Fi: menu → *Sync with home computer*. Works offline at the store and catches up at home; the newest change wins. Keeps *Create backup / Restore* so you can move phones.
+- **Home computer:** `web/serve.py` keeps the master copy (plus hourly backups) and serves the list to any browser at home.
 
 ## Path to the Android app
 
@@ -107,4 +131,4 @@ Prices, quantity fields (type "x2" in the name), sharing between people, multipl
 
 1. Next step: go straight to the native Android app, or first make this an installable web app on your phone?
 
-Settled: tabs are categories only and always visible, stores stay as chips (v0.4); items added in a store view are marked for that store (v0.2); adding works like writing, and item options live behind ⋮ (v0.3). Other input styles can be trialed later.
+Settled: lookout items in a folded section, stores meaning "maybe at" (v0.4); tabs are categories only and always visible, stores stay as chips (v0.4); items added in a store view are marked for that store (v0.2); adding works like writing, and item options live behind ⋮ (v0.3). Other input styles can be trialed later.
