@@ -33,6 +33,7 @@ Clickable prototype: `prototype/aisle.html` (published as a private Claude artif
 │ ⠿ Produce  5                      ⌄ │  handle · name · count · fold
 │ ⠿ ☐ Bananas                        ⋮ │  ⋮ = this item's options
 │ ⠿ ☐ Avocados        Costco  Aldi   ⋮ │  store tags (blank = anywhere)
+│ ⠿ ☐ Hummus               (A)(W)(H) ⋮ │  initials when names don't fit
 │   ┆ New item_                        │  writing line: type, Enter, type…
 │     ✓ 4 checked off ›                │  tucked away, one tap to open
 │ ⠿ Dairy & eggs  3                 ⌄ │
@@ -107,6 +108,7 @@ Checked while you type, across all stores, in the box and in the list. It runs o
 ## Decisions I made (easy to change)
 
 - **Where new items go:** on the main list (All), new items are **Anywhere**. Inside a store (the Costco chip selected), they're marked **Costco**. The add buttons always show this before you add, and you can change it later from the item's ⋮ menu.
+- **Store tags:** every store an item is marked for shows, also the one you're looking at. Names when they fit next to the item; colored initials (same colors as the store chips) when they don't, and always from 3 stores up. Stores that start with the same letter get a second one (Wa, Wh).
 - Checked-off items sort most recent first.
 - Empty categories are hidden inside store views (less clutter), shown in All.
 - In the prototype the bar is at the top so the phone keyboard can't cover it. The Android app can dock it at the bottom for thumbs.

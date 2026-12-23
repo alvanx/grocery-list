@@ -127,8 +127,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .name{flex:1;min-width:0;padding:11px 8px 11px 2px;overflow-wrap:anywhere;cursor:text}
 .done .name,.checking .name{color:var(--muted)}
 .done .name{text-decoration:line-through;text-decoration-color:var(--faint)}
-.tags{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;max-width:46%;padding-right:4px}
+.tags{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px;max-width:46%;padding-right:4px}
 .tag{font:700 11px/1 var(--f-ui);letter-spacing:.02em;color:var(--c);padding:4px 7px;border-radius:99px;background:color-mix(in srgb,var(--c) 13%,transparent)}
+.tag.ini{min-width:22px;height:22px;padding:0 6px;line-height:22px;text-align:center;letter-spacing:0;color:color-mix(in srgb,var(--c) 82%,var(--ink));background:color-mix(in srgb,var(--c) 18%,transparent)}
 .tag.once,.tag.any{color:var(--muted);background:none;box-shadow:inset 0 0 0 1px var(--line)}
 .done .tag{opacity:.65}
 .done-t{display:flex;align-items:center;gap:6px;height:36px;margin-left:30px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--muted);font:13.5px var(--f-ui)}
@@ -693,11 +694,36 @@ function renderTop() {
 }
 
 const tidy = v => String(v).replace(/\s+/g, ' ').trim();
+// Store tags shrink to initials when there are 3 or more, or when the names would squeeze the item's name onto a second line.
+const ruler = document.createElement('canvas').getContext('2d');
+const UI_FONT = getComputedStyle(document.documentElement).getPropertyValue('--f-ui').trim();
+function textW(font, t) { ruler.font = `${font} ${UI_FONT}`; return ruler.measureText(t).width; }
+function tagsShort(name, stores, others) {
+  if (stores.length > 2) return true;
+  const labels = stores.map(s => s.name).concat(others.filter(Boolean));
+  if (!stores.length || labels.length < 2) return false;
+  // 116: handle, checkbox, options button and the gaps around the name. 19: a tag's padding, letter spacing and gap.
+  const room = (listEl.clientWidth || 358) - 116;
+  return textW('400 15px', name) + labels.reduce((n, l) => n + textW('700 11px', l) + 19, 0) > room;
+}
+// "W" for Walmart; "Wa" and "Wh" once there's also a Whole Foods.
+function initials(s) {
+  const cut = (x, n) => Array.from(x.name.replace(/\s+/g, '')).slice(0, n).join('');
+  const same = n => state.stores.some(o => o.id !== s.id && cut(o, n).toLowerCase() === cut(s, n).toLowerCase());
+  let n = 1;
+  while (n < 3 && same(n)) n++;
+  return cut(s, 1).toUpperCase() + cut(s, n).slice(cut(s, 1).length);
+}
 function rowHTML(it) {
   const cs = it.cart && store(it.cart.s);
-  const tags = (cs ? `<span class="tag cart" style="--c:var(--st${cs.color})">${ui.store === cs.id ? 'In cart' : 'In cart · ' + esc(cs.name)}</span>` : '') +
-    it.stores.filter(s => s !== ui.store && !(cs && s === cs.id)).map(store).filter(Boolean)
-    .map(s => `<span class="tag" style="--c:var(--st${s.color})">${esc(s.name)}</span>`).join('') +
+  // All of an item's stores show, the selected one too: hiding it made "Walmart + Hy-Vee" look like Walmart only.
+  const at = it.stores.filter(s => !(cs && s === cs.id)).map(store).filter(Boolean);
+  const cart = cs ? (ui.store === cs.id && !at.length ? 'In cart' : 'In cart · ' + cs.name) : '';
+  const short = tagsShort(it.name, at, [cart, it.once ? 'One-off' : '']);
+  const tags = (cs ? `<span class="tag cart" style="--c:var(--st${cs.color})">${esc(cart)}</span>` : '') +
+    at.map(s => short
+      ? `<span class="tag ini" style="--c:var(--st${s.color})" role="img" aria-label="${esc(s.name)}" title="${esc(s.name)}">${esc(initials(s))}</span>`
+      : `<span class="tag" style="--c:var(--st${s.color})">${esc(s.name)}</span>`).join('') +
     (it.once ? '<span class="tag once">One-off</span>' : '') +
     (it.look && !it.stores.length && ui.store !== 'all' ? '<span class="tag any">Anywhere</span>' : '');
   const check = `<button class="check" data-act="check" role="checkbox" aria-checked="${it.done}" aria-label="${it.done ? 'Put back on list' : 'Check off'}: ${esc(it.name)}">${BOX}</button>`;
